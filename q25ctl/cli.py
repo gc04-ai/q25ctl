@@ -30,6 +30,13 @@ from q25ctl.identity import (
 )
 from q25ctl.support_bundle import cmd_support_bundle_collect
 from q25ctl.integrity import cmd_integrity_audit
+from q25ctl.attestation import (
+    cmd_attestation_deploy,
+    cmd_attestation_assist,
+    cmd_attestation_verify,
+    cmd_attestation_rollback,
+    cmd_attestation_harden,
+)
 from q25ctl.artifacts import cmd_artifacts_fetch, cmd_artifacts_inventory
 from q25ctl.resume import cmd_resume
 from q25ctl.guided import cmd_guided
@@ -160,6 +167,32 @@ def main(argv: Optional[list[str]] = None) -> int:
     integrity = sub.add_parser("integrity", help="[Milestone 7] Play Integrity audit")
     integrity_sub = integrity.add_subparsers(dest="integrity_cmd")
     integrity_sub.add_parser("audit", help="Report-only integrity/work-app audit")
+
+    attestation = sub.add_parser("attestation", help="[Milestone 8] Play Integrity attestation deploy/verify/rollback")
+    attestation_sub = attestation.add_subparsers(dest="attestation_cmd")
+    deploy = attestation_sub.add_parser("deploy", help="Deploy attestation modules for given mode")
+    deploy.add_argument("--mode", required=True, choices=["baseline", "ben-fix"],
+                        help="Deployment mode: baseline (Moto G72 identity) or ben-fix (full stack)")
+    deploy.add_argument("--keybox", help="Path to keybox XML file (required for baseline)")
+    deploy.add_argument("--enable-playcurlnext", action="store_true",
+                        help="Also install playcurlNEXT (always last)")
+    assist = attestation_sub.add_parser("assist", help="Walk through manual UI steps for given mode")
+    assist.add_argument("--mode", required=True, choices=["baseline", "ben-fix"],
+                        help="Assist mode")
+    assist.add_argument("--yes", action="store_true",
+                        help="Non-interactive mode: confirm all steps automatically")
+    verify = attestation_sub.add_parser("verify", help="Verify attestation deployment for given mode")
+    verify.add_argument("--mode", required=True, choices=["baseline", "ben-fix"],
+                        help="Verification mode")
+    rollback = attestation_sub.add_parser("rollback", help="Rollback a previous attestation deployment")
+    rollback.add_argument("--id", required=True, dest="deployment_id",
+                          help="Deployment ID from state to rollback")
+    harden = attestation_sub.add_parser("harden", help="Post-deployment hardening (guarded)")
+    harden.add_argument("--uninstall-ksu-manager", action="store_true",
+                        help="Uninstall KernelSU manager app from device")
+    harden.add_argument("--confirm", default="",
+                        help=f"Type HARDEN to confirm hardening actions")
+
     sb = sub.add_parser("support-bundle", help="Collect support bundle")
     sb.add_argument("--out-dir", help="Optional output directory for support bundle")
     sub.add_parser("resume", help="Show next action from saved state")
@@ -319,6 +352,30 @@ def main(argv: Optional[list[str]] = None) -> int:
             if args.integrity_cmd == "audit":
                 return cmd_integrity_audit(runner, state)
             print("Usage: q25ctl integrity audit")
+            return EXIT_USAGE_ERROR
+
+        if args.command == "attestation":
+            state = ProvisionState.load(args.state_path)
+            if args.attestation_cmd == "deploy":
+                return cmd_attestation_deploy(
+                    runner,
+                    mode=args.mode,
+                    keybox_path=args.keybox,
+                    enable_playcurlnext=args.enable_playcurlnext,
+                )
+            if args.attestation_cmd == "assist":
+                return cmd_attestation_assist(runner, mode=args.mode, yes=args.yes)
+            if args.attestation_cmd == "verify":
+                return cmd_attestation_verify(runner, mode=args.mode)
+            if args.attestation_cmd == "rollback":
+                return cmd_attestation_rollback(runner, deployment_id=args.deployment_id)
+            if args.attestation_cmd == "harden":
+                return cmd_attestation_harden(
+                    runner,
+                    uninstall_ksu_manager=args.uninstall_ksu_manager,
+                    confirm=args.confirm,
+                )
+            print("Usage: q25ctl attestation {deploy|assist|verify|rollback|harden}")
             return EXIT_USAGE_ERROR
 
         if args.command == "resume":
