@@ -10,6 +10,7 @@
 ## Firmware / packages
 
 - Zinwa firmware / OTA / Mass Production: https://drive.google.com/drive/folders/1RlhjXInYh7t_ITkWS6fqKY4quZAAKmuT
+- **Primary firmware bundle (important):** https://drive.google.com/drive/u/0/folders/1dQ3V04yze6P7fXzjs7HB1Plg4L-vDGyQ
 - No-GMS build folder: https://drive.google.com/drive/folders/1jUPpsdgQk7A1PK6052UgtgdmAXAjum-L
 - KernelSU Next releases: https://github.com/KernelSU-Next/KernelSU-Next/releases/
 
