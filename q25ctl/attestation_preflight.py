@@ -71,13 +71,20 @@ class PreflightReport:
         print()
 
 
-def _check_host_command(name: str) -> PreflightCheckResult:
+def _check_host_command(name: str, *, dry_run: bool = False) -> PreflightCheckResult:
     found = which_binary(name)
     if found:
         return PreflightCheckResult(
             name=f"host:{name}",
             status="PASS",
             message=f"Found at {found}",
+        )
+    if dry_run:
+        return PreflightCheckResult(
+            name=f"host:{name}",
+            status="WARN",
+            message=f"Command '{name}' not found on PATH (dry-run mode)",
+            remediation="Install platform-tools for adb/fastboot before non-dry-run deploy.",
         )
     return PreflightCheckResult(
         name=f"host:{name}",
@@ -221,7 +228,7 @@ def run_attestation_preflight(
     report.checks.append(_check_device_busybox(runner))
 
     for cmd in HOST_REQUIRED_COMMANDS:
-        report.checks.append(_check_host_command(cmd))
+        report.checks.append(_check_host_command(cmd, dry_run=getattr(runner, "dry_run", False)))
 
     report.checks.extend(_check_conflicting_modules(runner, conflict_blocklist))
     report.checks.extend(_check_device_commands(runner))
