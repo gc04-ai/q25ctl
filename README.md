@@ -63,6 +63,135 @@ q25ctl baseline capture
 q25ctl --dry-run baseline capture
 ```
 
+## One-shot command (including IMEI fix)
+
+There is **no safe true one-shot command** for this workflow because multiple
+stages require physical/manual checkpoints (OTA UI actions, bootloader keypress
+confirmation, device re-setup, and optional IMEI factory-defect confirmation).
+
+Use this copy/paste sequence instead (Linux/macOS shell), pausing where noted:
+
+```bash
+# 0) Host + device checks
+q25ctl doctor
+q25ctl wait-for-adb
+q25ctl baseline capture
+
+# 1) OTA (manual action in recovery UI required)
+q25ctl ota prepare
+# MANUAL: apply OTA on device
+q25ctl ota verify
+
+# 2) Reset + unlock (destructive; explicit confirmations required)
+q25ctl factory-reset --confirm ERASE
+# MANUAL: complete minimal setup, re-enable Developer Options + USB debugging
+q25ctl bootloader unlock --confirm UNLOCK
+# MANUAL: confirm unlock physically on phone; re-setup + re-authorize ADB
+q25ctl baseline capture
+
+# 3) Root
+q25ctl root prepare --boot-image ./firmware/boot.img
+# MANUAL: patch boot image on-device with KernelSU Next
+q25ctl root flash --patched-boot-image ./firmware/boot_patched.img
+q25ctl root verify
+
+# 4) Keyboard firmware (optional)
+q25ctl keyboard firmware --file ./firmware/keyboard.bin
+
+# 5) IMEI factory-defect remediation (optional, affected devices only)
+q25ctl imei check
+q25ctl imei remediate \
+  --new-imei1 123456789012345 \
+  --new-imei2 123456789012346 \
+  --confirm-factory-defect FACTORY-DEFECT \
+  --confirm-apply APPLY-IMEI
+
+# 6) RCS + Google + daily driver + Android Auto
+q25ctl rcs provision --phone-number +14805551234
+q25ctl rcs verify
+q25ctl google verify
+q25ctl daily-driver apply
+q25ctl android-auto verify
+
+# 7) Reporting/support
+q25ctl support-bundle
+q25ctl integrity audit
+q25ctl resume
+```
+
+Tip: use `q25ctl resume` at any point to print the next suggested step.
+
+## Command reference
+
+### Core
+
+- `q25ctl doctor`  
+  Host + connected-device health checks; records host/device state.
+- `q25ctl wait-for-adb [--timeout N]`  
+  Polls until authorized ADB appears.
+- `q25ctl baseline capture`  
+  Captures a baseline snapshot.
+- `q25ctl resume`  
+  Prints next stage and suggested command from state.
+
+### Milestone 2 (OTA / reset / unlock / root)
+
+- `q25ctl ota prepare`
+- `q25ctl ota verify [--expected-build BUILD_ID]`
+- `q25ctl factory-reset --confirm ERASE`
+- `q25ctl bootloader unlock --confirm UNLOCK`
+- `q25ctl root prepare --boot-image PATH`
+- `q25ctl root flash --patched-boot-image PATH`
+- `q25ctl root verify`
+
+### Milestone 3 (keyboard)
+
+- `q25ctl keyboard firmware --file PATH`
+
+### Milestone 4 (IMEI factory-defect remediation)
+
+- `q25ctl imei check`
+- `q25ctl imei remediate --new-imei1 <15d> --new-imei2 <15d> --confirm-factory-defect FACTORY-DEFECT --confirm-apply APPLY-IMEI`
+
+### Milestone 5 (RCS)
+
+- `q25ctl rcs provision --phone-number +E164_NUMBER`
+- `q25ctl rcs verify`
+
+### Milestone 6 (Google / daily driver / Android Auto / support bundle)
+
+- `q25ctl google verify`
+- `q25ctl daily-driver apply`
+- `q25ctl android-auto verify`
+- `q25ctl support-bundle [--out-dir PATH]`
+
+### Milestone 7 (integrity report-only)
+
+- `q25ctl integrity audit`
+
+## Common usage patterns
+
+- **Preview commands without execution**
+  ```bash
+  q25ctl --dry-run ota prepare
+  ```
+
+- **Use non-default state file (parallel devices / separate runs)**
+  ```bash
+  q25ctl --state-path .q25ctl/device-a.json resume
+  ```
+
+- **Recover after interruption**
+  ```bash
+  q25ctl resume
+  # run printed suggested command next
+  ```
+
+- **Collect troubleshooting artifacts**
+  ```bash
+  q25ctl support-bundle --out-dir ./support
+  ```
+
 ## IMEI factory-defect remediation
 
 Some Zinwa Q25 units reportedly shipped with a factory modem-identity defect
