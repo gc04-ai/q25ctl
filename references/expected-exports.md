@@ -1,19 +1,20 @@
 # Expected Tutorial Exports
 
-The following pages from the **Q25 Tutorials Notion** and **Root Notion** pages
-could not be fetched directly (login wall). Please export and place in `references/`:
+The following Notion tutorial page exports are saved in `notion/`:
 
-1. `Unlock Bootloader.mht` (or .md / .html)
-2. `Root.mht` (or .md / .html)
-3. `Change IMEI.mht` (or .md / .html)
-4. `OTA Update.mht` (or .md / .html)
-5. `Update Keyboard Firmware.mht` (or .md / .html)
+| File | Content |
+|------|---------|
+| `Unlock-Bootloader.mht` | Full Notion export: bootloader unlock steps |
+| `Root-KernelSU.mht` | Full Notion export: KernelSU root guide |
+| `Change-IMEI.mht` | Full Notion export: IMEI remediation steps |
+| `OTA-Update.mht` | Full Notion export: OTA update procedure |
+| `Update-Keyboard-Firmware.mht` | Full Notion export: keyboard firmware update |
 
-**Note:** We already have the Kruwusty wiki versions of OTA and keyboard firmware
-guides, which may be sufficient. The Notion versions may contain additional details.
+All exports are ~3.7-4.2 MB each and include embedded screenshots. Open in any
+browser that supports MHTML, or import into Notion.
 
-## Already covered locally:
-- **OTA Update** → `kruwusty-wiki/Applying-OTA-updates.md`
-- **Update Keyboard Firmware** → `kruwusty-wiki/Keyboard-firmware-guide.md`
-- **Root (OTA method)** → `kruwusty-wiki/OTA-root-guide.md`
-- **RCS fix** → `reddit/RCS-fix-guide.md`
+## Already covered from other sources:
+- OTA Update → also in `kruwusty-wiki/Applying-OTA-updates.md`
+- Update Keyboard Firmware → also in `kruwusty-wiki/Keyboard-firmware-guide.md`
+- Root (OTA method) → also in `kruwusty-wiki/OTA-root-guide.md`
+- RCS fix → `reddit/RCS-fix-guide.md`

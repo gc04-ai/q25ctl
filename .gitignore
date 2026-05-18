@@ -19,6 +19,7 @@ apks/*.apk
 *imei*
 !docs/06-imei-factory-remediation.md
 !q25ctl/imei.py
+!references/notion/Change-IMEI.mht
 *serial*
 *android_id*
 
