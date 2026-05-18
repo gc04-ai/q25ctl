@@ -1,4 +1,3 @@
-import shutil
 import sys
 from typing import Optional
 
@@ -7,10 +6,14 @@ from q25ctl.adb import adb, adb_shell, list_devices, getprop, is_authorized_devi
 from q25ctl.fastboot import fastboot, get_version as fastboot_version
 from q25ctl.host import detect_host_os, is_wsl, which_binary, collect_host_summary
 from q25ctl.state import ProvisionState, DEFAULT_STATE_DIR
-from q25ctl.types import DoctorCheckResult, STAGE_STATUS_COMPLETE, STAGE_STATUS_FAILED
+from q25ctl.types import DoctorCheckResult, STAGE_STATUS_COMPLETE, STAGE_STATUS_FAILED, mask_serial
+from q25ctl.logging_utils import jsonl_logger
 
 
 def run_doctor(runner: CommandRunner, state: Optional[ProvisionState] = None) -> list[DoctorCheckResult]:
+    jlog = jsonl_logger(DEFAULT_STATE_DIR / "logs")
+    jlog.log("doctor_start")
+
     checks: list[DoctorCheckResult] = []
 
     host_summary = collect_host_summary()
@@ -48,12 +51,13 @@ def run_doctor(runner: CommandRunner, state: Optional[ProvisionState] = None) ->
     devices = list_devices(runner)
     if devices:
         for serial, status in devices:
+            masked = mask_serial(serial)
             if status == "device":
-                checks.append(_check("ADB device", "PASS", f"{serial} (authorized)"))
+                checks.append(_check("ADB device", "PASS", f"{masked} (authorized)"))
             elif status == "unauthorized":
-                checks.append(_check("ADB device", "WARN", f"{serial} (unauthorized) — approve ADB trust on device"))
+                checks.append(_check("ADB device", "WARN", f"{masked} (unauthorized)"))
             else:
-                checks.append(_check("ADB device", "WARN", f"{serial} ({status})"))
+                checks.append(_check("ADB device", "WARN", f"{masked} ({status})"))
     else:
         checks.append(_check("ADB device", "WARN", "No devices connected via ADB"))
 
@@ -88,6 +92,8 @@ def run_doctor(runner: CommandRunner, state: Optional[ProvisionState] = None) ->
         has_failures = any(c.status == "FAIL" for c in checks)
         state.set_stage("doctor", STAGE_STATUS_FAILED if has_failures else STAGE_STATUS_COMPLETE)
 
+    jlog.log("doctor_complete", checks=len(checks), failures=sum(1 for c in checks if c.status == "FAIL"))
+    jlog.close()
     return checks
 
 

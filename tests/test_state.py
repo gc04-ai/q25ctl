@@ -9,7 +9,12 @@ from q25ctl.types import (
     STAGE_STATUS_PENDING,
     STAGE_STATUS_COMPLETE,
     STAGE_STATUS_FAILED,
-    STAGE_STATUS_RUNNING,
+    mask_serial,
+    EXIT_SUCCESS,
+    EXIT_OPERATIONAL_FAILURE,
+    EXIT_USAGE_ERROR,
+    EXIT_SAFETY_GATE_REFUSED,
+    EXIT_INTERNAL_ERROR,
 )
 
 
@@ -113,3 +118,19 @@ class TestProvisionState:
             state = ProvisionState.load(path)
             assert state.data["stages"]["doctor"] == "complete"
             assert state.data.get("extraField") == "should survive"
+
+    def test_mask_serial_long(self):
+        assert mask_serial("ABCDEF123456") == "ABCD****56"
+
+    def test_mask_serial_short(self):
+        assert mask_serial("AB1234") == "AB****"
+
+    def test_mask_serial_none(self):
+        assert mask_serial(None) is None
+
+    def test_exit_code_values(self):
+        assert EXIT_SUCCESS == 0
+        assert EXIT_OPERATIONAL_FAILURE == 1
+        assert EXIT_USAGE_ERROR == 2
+        assert EXIT_SAFETY_GATE_REFUSED == 3
+        assert EXIT_INTERNAL_ERROR == 4

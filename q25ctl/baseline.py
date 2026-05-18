@@ -7,6 +7,7 @@ from q25ctl.runner import CommandRunner, CommandExecutionError
 from q25ctl.adb import adb_shell
 from q25ctl.state import ProvisionState, DEFAULT_STATE_DIR
 from q25ctl.types import STAGE_STATUS_COMPLETE, STAGE_STATUS_FAILED
+from q25ctl.logging_utils import jsonl_logger
 
 BASELINE_COMMANDS: list[tuple[str, str]] = [
     ("getprop", "getprop"),
@@ -32,6 +33,9 @@ BASELINE_COMMANDS: list[tuple[str, str]] = [
 
 
 def capture_baseline(runner: CommandRunner, state: Optional[ProvisionState] = None) -> Path:
+    jlog = jsonl_logger(DEFAULT_STATE_DIR / "logs")
+    jlog.log("baseline_start")
+
     ts = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     backup_dir = DEFAULT_STATE_DIR / "backups" / ts
     backup_dir.mkdir(parents=True, exist_ok=True)
@@ -70,8 +74,10 @@ def capture_baseline(runner: CommandRunner, state: Optional[ProvisionState] = No
         encoding="utf-8",
     )
 
+    ok_count = sum(1 for v in manifest["commands"].values() if v)
+    total = len(manifest["commands"])
     print(f"\nBaseline saved to {backup_dir}")
-    print(f"Successful: {sum(1 for v in manifest['commands'].values() if v)}/{len(manifest['commands'])}")
+    print(f"Successful: {ok_count}/{total}")
 
     if state:
         state.set_artifact("baselineBeforeOta", str(backup_dir))
@@ -80,4 +86,6 @@ def capture_baseline(runner: CommandRunner, state: Optional[ProvisionState] = No
             STAGE_STATUS_COMPLETE if all_ok else STAGE_STATUS_FAILED,
         )
 
+    jlog.log("baseline_complete", path=str(backup_dir), ok=ok_count, total=total)
+    jlog.close()
     return backup_dir
