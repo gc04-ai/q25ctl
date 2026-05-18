@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <!-- Remove tablet hardware feature -->
+    <unavailable-feature name="android.hardware.type.tablet" />
+
+    <!-- Assert telephony hardware features -->
+    <feature name="android.hardware.telephony" />
+    <feature name="android.hardware.telephony.gsm" />
+    <feature name="android.hardware.telephony.data" />
+    <feature name="android.hardware.telephony.messaging" />
+    <feature name="android.hardware.telephony.calling" />
+</permissions>

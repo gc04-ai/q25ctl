@@ -1,0 +1,6 @@
+id=q25_phone_identity
+name=Q25 Phone Identity Normalization
+version=v1.0.0
+versionCode=1
+author=q25-provisioner
+description=Systemless profile-based identity normalization for Zinwa Q25/Q20. Enforces phone characteristics, removes tablet feature, and provides tiered spoof profiles for RCS/Google Messages compatibility.

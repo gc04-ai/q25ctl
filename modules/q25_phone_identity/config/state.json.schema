@@ -1,0 +1,19 @@
+{
+  "current_profile": "minimal_phone",
+  "previous_profile": null,
+  "apply_time_utc": null,
+  "verify_status": null,
+  "gates": {
+    "phone_characteristics": false,
+    "tablet_feature_removed": false,
+    "telephony_features_present": false
+  },
+  "google_state_reset": {
+    "android_id_deleted": false,
+    "clears": {}
+  },
+  "limitations": [
+    "OTA metadata fingerprint surface may differ from runtime identity"
+  ],
+  "escalation_reason": ""
+}

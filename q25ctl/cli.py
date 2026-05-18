@@ -19,6 +19,15 @@ from q25ctl.rcs import cmd_rcs_provision, cmd_rcs_verify
 from q25ctl.google import cmd_google_verify
 from q25ctl.daily_driver import cmd_daily_driver_apply
 from q25ctl.android_auto import cmd_android_auto_verify
+from q25ctl.identity import (
+    cmd_identity_detect,
+    cmd_identity_apply,
+    cmd_identity_reset_google_state,
+    cmd_identity_verify,
+    cmd_identity_report,
+    cmd_identity_rollback,
+    cmd_identity_escalate,
+)
 from q25ctl.support_bundle import cmd_support_bundle_collect
 from q25ctl.integrity import cmd_integrity_audit
 from q25ctl.artifacts import cmd_artifacts_fetch, cmd_artifacts_inventory
@@ -131,6 +140,23 @@ def main(argv: Optional[list[str]] = None) -> int:
     inv = art_sub.add_parser("inventory", help="List folders/files visible in a Drive folder")
     inv.add_argument("--url", help="Optional Drive folder URL (default: primary firmware bundle)")
     inv.add_argument("--out-file", help="Write inventory text to file instead of stdout")
+    identity = sub.add_parser("identity", help="[Milestone 8] Identity normalization")
+    identity_sub = identity.add_subparsers(dest="identity_cmd")
+    identity_sub.add_parser("detect", help="Collect baseline identity artifact snapshot")
+    id_apply = identity_sub.add_parser("apply", help="Apply an identity profile")
+    id_apply.add_argument("--profile", default="minimal_phone",
+                          choices=["minimal_phone", "moto_g72", "pixel7_panther_fallback"],
+                          help="Profile to apply (default: minimal_phone)")
+    id_apply.add_argument("--full-fingerprint", action="store_true",
+                          help="Enable full fingerprint override (moto_g72 only)")
+    identity_sub.add_parser("reset-google-state", help="Clear Google registration state")
+    identity_sub.add_parser("verify", help="Verify applied identity profile gates")
+    identity_sub.add_parser("report", help="Generate identity report (markdown + JSON)")
+    id_rollback = identity_sub.add_parser("rollback", help="Rollback to previous profile")
+    id_rollback.add_argument("--confirm", default="", help="Type ROLLBACK to proceed")
+    id_escalate = identity_sub.add_parser("escalate", help="Escalate to next profile tier")
+    id_escalate.add_argument("--reason", default="", help="Reason for escalation (stored in state)")
+
     integrity = sub.add_parser("integrity", help="[Milestone 7] Play Integrity audit")
     integrity_sub = integrity.add_subparsers(dest="integrity_cmd")
     integrity_sub.add_parser("audit", help="Report-only integrity/work-app audit")
@@ -254,6 +280,26 @@ def main(argv: Optional[list[str]] = None) -> int:
             if args.aa_cmd == "verify":
                 return cmd_android_auto_verify(runner, state)
             print("Usage: q25ctl android-auto verify")
+            return EXIT_USAGE_ERROR
+
+        if args.command == "identity":
+            state = ProvisionState.load(args.state_path)
+            if args.identity_cmd == "detect":
+                return cmd_identity_detect(runner, state)
+            if args.identity_cmd == "apply":
+                return cmd_identity_apply(runner, state, profile=args.profile,
+                                          full_fingerprint=args.full_fingerprint)
+            if args.identity_cmd == "reset-google-state":
+                return cmd_identity_reset_google_state(runner, state)
+            if args.identity_cmd == "verify":
+                return cmd_identity_verify(runner, state)
+            if args.identity_cmd == "report":
+                return cmd_identity_report(runner, state)
+            if args.identity_cmd == "rollback":
+                return cmd_identity_rollback(runner, state, confirm=args.confirm)
+            if args.identity_cmd == "escalate":
+                return cmd_identity_escalate(runner, state, reason=args.reason)
+            print("Usage: q25ctl identity {detect|apply|verify|reset-google-state|report|rollback|escalate}")
             return EXIT_USAGE_ERROR
 
         if args.command == "support-bundle":

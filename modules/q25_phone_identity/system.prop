@@ -1,0 +1,3 @@
+# q25_phone_identity — minimal_phone default profile
+# Enforce phone characteristics (not tablet)
+ro.build.characteristics=phone
