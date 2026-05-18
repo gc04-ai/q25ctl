@@ -1,0 +1,29 @@
+# Runtime
+.q25ctl/
+local/
+records/
+
+# Firmware and APK payloads
+firmware/*
+!firmware/README.md
+apks/*.apk
+
+# Logs and dumps
+*.log
+*.tmp
+*.bak
+*dump*
+*bugreport*
+
+# Personal / device identifiers
+*imei*
+!docs/06-imei-factory-remediation.md
+!q25ctl/imei.py
+*serial*
+*android_id*
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

@@ -1,0 +1,21 @@
+[project]
+name = "q25-provisioner"
+version = "0.1.0"
+description = "Cross-platform first-boot provisioning toolkit for Zinwa Q25/Q20"
+requires-python = ">=3.9"
+authors = [
+    {name = "Q25 community"},
+]
+
+[project.scripts]
+q25ctl = "q25ctl.cli:main"
+
+[build-system]
+requires = ["setuptools>=64.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[tool.setuptools.packages.find]
+include = ["q25ctl*"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
