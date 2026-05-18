@@ -19,6 +19,7 @@ from q25ctl.m2 import (
     cmd_root_verify,
 )
 from q25ctl.m3 import cmd_keyboard_firmware
+from q25ctl.m4 import cmd_imei_check, cmd_imei_remediate
 from q25ctl.types import (
     EXIT_SUCCESS,
     EXIT_OPERATIONAL_FAILURE,
@@ -86,7 +87,22 @@ def main(argv: Optional[list[str]] = None) -> int:
     keyboard_sub = keyboard.add_subparsers(dest="keyboard_cmd")
     keyboard_firmware = keyboard_sub.add_parser("firmware", help="Keyboard firmware manual assist")
     keyboard_firmware.add_argument("--file", help="Path to keyboard firmware file")
-    sub.add_parser("imei", help="[Milestone 4] IMEI commands")
+    imei = sub.add_parser("imei", help="[Milestone 4] IMEI commands")
+    imei_sub = imei.add_subparsers(dest="imei_cmd")
+    imei_sub.add_parser("check", help="Check/report current IMEI values (masked output)")
+    rem = imei_sub.add_parser("remediate", help="Factory-defect-only IMEI remediation")
+    rem.add_argument("--new-imei1", help="New IMEI for slot0 (15 digits)")
+    rem.add_argument("--new-imei2", help="New IMEI for slot1 (15 digits)")
+    rem.add_argument(
+        "--confirm-factory-defect",
+        default="",
+        help="Type FACTORY-DEFECT to confirm this is factory-defect remediation only",
+    )
+    rem.add_argument(
+        "--confirm-apply",
+        default="",
+        help="Type APPLY-IMEI to confirm you want to apply these IMEIs",
+    )
     sub.add_parser("rcs", help="[Milestone 5] RCS provisioning")
     sub.add_parser("google", help="[Milestone 6] Google stack verification")
     sub.add_parser("daily-driver", help="[Milestone 6] Daily driver setup")
@@ -165,8 +181,24 @@ def main(argv: Optional[list[str]] = None) -> int:
             print("Usage: q25ctl keyboard firmware --file <path>")
             return EXIT_USAGE_ERROR
 
+        if args.command == "imei":
+            state = ProvisionState.load(args.state_path)
+            if args.imei_cmd == "check":
+                return cmd_imei_check(runner, state)
+            if args.imei_cmd == "remediate":
+                return cmd_imei_remediate(
+                    runner,
+                    state,
+                    new_imei1=args.new_imei1,
+                    new_imei2=args.new_imei2,
+                    confirm_factory_defect=args.confirm_factory_defect,
+                    confirm_apply=args.confirm_apply,
+                )
+            print("Usage: q25ctl imei {check|remediate}")
+            return EXIT_USAGE_ERROR
+
         if args.command in (
-            "imei", "rcs", "google", "daily-driver", "android-auto",
+            "rcs", "google", "daily-driver", "android-auto",
             "integrity", "support-bundle", "resume",
         ):
             placeholder_cmd(args.command)
