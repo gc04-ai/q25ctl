@@ -15,6 +15,7 @@ The implementation now centers on **command-oriented modules** and a **guided wo
 - `q25ctl factory-reset --confirm ERASE` — explicit reset gate
 - `q25ctl bootloader unlock --confirm UNLOCK` — unlock flow with manual physical confirmation
 - `q25ctl root prepare|flash|verify` — root workflow, including `adb shell su -c id` verify
+- `q25ctl identity detect|apply|verify|reset-google-state|report|rollback|escalate` — identity normalization pipeline (KSU module profile enforcement for phone characteristics + tiered spoofing)
 - `q25ctl keyboard firmware --file <path>` — validates firmware file and prints manual update checklist with reboot reminder
 - `q25ctl imei check` — reads and reports IMEI values in masked form
 - `q25ctl imei remediate ...` — factory-defect-only gated remediation flow with strict confirmations and masking
@@ -96,10 +97,17 @@ q25ctl root prepare --boot-image ./firmware/boot.img
 q25ctl root flash --patched-boot-image ./firmware/boot_patched.img
 q25ctl root verify
 
-# 4) Keyboard firmware (optional)
+# 4) Identity normalization (required before RCS/Google setup)
+q25ctl identity detect
+q25ctl identity apply
+# MANUAL: reboot device for KSU module to take effect
+q25ctl identity verify
+q25ctl identity report
+
+# 5) Keyboard firmware (optional)
 q25ctl keyboard firmware --file ./firmware/keyboard.bin
 
-# 5) IMEI factory-defect remediation (optional, affected devices only)
+# 6) IMEI factory-defect remediation (optional, affected devices only)
 q25ctl imei check
 q25ctl imei remediate \
   --new-imei1 123456789012345 \
@@ -107,14 +115,14 @@ q25ctl imei remediate \
   --confirm-factory-defect FACTORY-DEFECT \
   --confirm-apply APPLY-IMEI
 
-# 6) RCS + Google + daily driver + Android Auto
+# 7) RCS + Google + daily driver + Android Auto
 q25ctl rcs provision --phone-number +14805551234
 q25ctl rcs verify
 q25ctl google verify
 q25ctl daily-driver apply
 q25ctl android-auto verify
 
-# 7) Reporting/support
+# 8) Reporting/support
 q25ctl support-bundle
 q25ctl integrity audit
 q25ctl resume
@@ -144,6 +152,18 @@ Tip: use `q25ctl guided` as the main workflow menu, and `q25ctl resume` to recov
 - `q25ctl root prepare --boot-image PATH`
 - `q25ctl root flash --patched-boot-image PATH`
 - `q25ctl root verify`
+
+### Identity normalization
+
+- `q25ctl identity detect` — collect baseline identity artifacts (props, features, android_id)
+- `q25ctl identity apply [--profile {minimal_phone|moto_g72|pixel7_panther_fallback}] [--full-fingerprint]` — deploy KSU module with profile enforcement
+- `q25ctl identity reset-google-state` — clear Google registration (android_id, GMS, GSF, Messages, Carrier Services, Play Store app data)
+- `q25ctl identity verify` — check gates: phone characteristic, tablet feature removed, telephony features present
+- `q25ctl identity report` — generate markdown + JSON report on device and host
+- `q25ctl identity rollback --confirm ROLLBACK` — revert to previous profile
+- `q25ctl identity escalate --reason <text>` — advance to next spoof tier when verification fails
+
+All identity commands support `--dry-run`.
 
 ### Keyboard
 
