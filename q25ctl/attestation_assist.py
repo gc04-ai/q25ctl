@@ -84,10 +84,9 @@ BEN_FIX_STEPS: list[AssistStep] = [
         step_id="key_attestation_verify",
         title="Verify with KeyAttestation + root detector",
         instructions=(
-            "1. Launch KeyAttestation app.\n"
-            "2. Run a full attestation check.\n"
-            "3. Launch native root detector app.\n"
-            "4. Verify both tools report expected pass/safe status."
+            "1. Launch KeyAttestation app (runs automatically on launch).\n"
+            "2. Launch native root detector app.\n"
+            "3. Verify both tools report expected pass/safe status."
         ),
     ),
     AssistStep(
