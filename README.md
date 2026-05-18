@@ -2,9 +2,9 @@
 
 Cross-platform Python CLI for first-boot provisioning of the Zinwa Q25/Q20 restomod device.
 
-## Current milestone
+## Workflow model
 
-**Milestone 7 — Integrity audit (report-only)** (implemented)
+The implementation now centers on **command-oriented modules** and a **guided workflow** entrypoint.
 
 ## State
 
@@ -27,7 +27,7 @@ Cross-platform Python CLI for first-boot provisioning of the Zinwa Q25/Q20 resto
 - `q25ctl integrity audit` — report-only, best-effort integrity/work-app readiness audit (no bypass claims)
 - `q25ctl guided [--select N]` — prints a numbered “enter 1 to do X” style workflow menu and suggests exact next command
 
-All milestone command groups M1–M7 are now implemented in report/safe-assist form, including `q25ctl resume`.
+All commands are implemented in safe-assist/report form, including `q25ctl resume`.
 
 ## Supported hosts
 
@@ -120,8 +120,7 @@ q25ctl integrity audit
 q25ctl resume
 ```
 
-Tip: use `q25ctl resume` at any point to print the next suggested step.
-Tip: use `q25ctl guided` for a numbered menu flow, then run `q25ctl guided --select <N>`.
+Tip: use `q25ctl guided` as the main workflow menu, and `q25ctl resume` to recover after interruptions.
 
 ## Command reference
 
@@ -136,7 +135,7 @@ Tip: use `q25ctl guided` for a numbered menu flow, then run `q25ctl guided --sel
 - `q25ctl resume`  
   Prints next stage and suggested command from state.
 
-### Milestone 2 (OTA / reset / unlock / root)
+### OTA / reset / unlock / root
 
 - `q25ctl ota prepare`
 - `q25ctl ota verify [--expected-build BUILD_ID]`
@@ -146,28 +145,28 @@ Tip: use `q25ctl guided` for a numbered menu flow, then run `q25ctl guided --sel
 - `q25ctl root flash --patched-boot-image PATH`
 - `q25ctl root verify`
 
-### Milestone 3 (keyboard)
+### Keyboard
 
 - `q25ctl keyboard firmware --file PATH`
 
-### Milestone 4 (IMEI factory-defect remediation)
+### IMEI factory-defect remediation
 
 - `q25ctl imei check`
 - `q25ctl imei remediate --new-imei1 <15d> --new-imei2 <15d> --confirm-factory-defect FACTORY-DEFECT --confirm-apply APPLY-IMEI`
 
-### Milestone 5 (RCS)
+### RCS
 
 - `q25ctl rcs provision --phone-number +E164_NUMBER`
 - `q25ctl rcs verify`
 
-### Milestone 6 (Google / daily driver / Android Auto / support bundle)
+### Google / daily driver / Android Auto / support bundle
 
 - `q25ctl google verify`
 - `q25ctl daily-driver apply`
 - `q25ctl android-auto verify`
 - `q25ctl support-bundle [--out-dir PATH]`
 
-### Milestone 7 (integrity report-only)
+### Integrity (report-only)
 
 - `q25ctl integrity audit`
 

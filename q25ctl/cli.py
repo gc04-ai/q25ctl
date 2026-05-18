@@ -9,20 +9,18 @@ from q25ctl.doctor import run_doctor
 from q25ctl.baseline import capture_baseline
 from q25ctl.adb import wait_for_authorized_device
 from q25ctl.placeholders import placeholder_cmd
-from q25ctl.m2 import (
-    cmd_ota_prepare,
-    cmd_ota_verify,
-    cmd_factory_reset,
-    cmd_bootloader_unlock,
-    cmd_root_prepare,
-    cmd_root_flash,
-    cmd_root_verify,
-)
-from q25ctl.m3 import cmd_keyboard_firmware
-from q25ctl.m4 import cmd_imei_check, cmd_imei_remediate
-from q25ctl.m5 import cmd_rcs_provision, cmd_rcs_verify
-from q25ctl.m6 import cmd_google_verify, cmd_daily_driver_apply, cmd_android_auto_verify, cmd_support_bundle_collect
-from q25ctl.m7 import cmd_integrity_audit
+from q25ctl.ota import cmd_ota_prepare, cmd_ota_verify
+from q25ctl.factory_reset import cmd_factory_reset
+from q25ctl.bootloader import cmd_bootloader_unlock
+from q25ctl.root import cmd_root_prepare, cmd_root_flash, cmd_root_verify
+from q25ctl.keyboard import cmd_keyboard_firmware
+from q25ctl.imei import cmd_imei_check, cmd_imei_remediate
+from q25ctl.rcs import cmd_rcs_provision, cmd_rcs_verify
+from q25ctl.google import cmd_google_verify
+from q25ctl.daily_driver import cmd_daily_driver_apply
+from q25ctl.android_auto import cmd_android_auto_verify
+from q25ctl.support_bundle import cmd_support_bundle_collect
+from q25ctl.integrity import cmd_integrity_audit
 from q25ctl.resume import cmd_resume
 from q25ctl.guided import cmd_guided
 from q25ctl.types import (
