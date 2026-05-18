@@ -18,6 +18,13 @@ FULL_FP="$(read_profile_value full_fingerprint)"
 # ── Enforce phone characteristics (always) ────────────────────────
 resetprop ro.build.characteristics phone
 
+# ── Fix USB defaults: phone = MTP+ADB, not charge-only ─────────────
+resetprop ro.sys.usb.charging.only no
+
+# ── Disable signal bar cheating ────────────────────────────────────
+resetprop ro.hodafone.sim_signal_cheat false
+resetprop ro.hodafone.wifi_signal_cheat false
+
 # ── Profile-specific props ────────────────────────────────────────
 case "$PROFILE" in
     moto_g72)

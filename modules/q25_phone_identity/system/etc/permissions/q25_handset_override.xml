@@ -9,4 +9,17 @@
     <feature name="android.hardware.telephony.data" />
     <feature name="android.hardware.telephony.messaging" />
     <feature name="android.hardware.telephony.calling" />
+    <feature name="android.hardware.telephony.ims" />
+
+    <!-- USB accessory/host for Android Auto -->
+    <feature name="android.hardware.usb.accessory" />
+    <feature name="android.hardware.usb.host" />
+
+    <!-- Device attestation for Play Integrity -->
+    <feature name="android.software.device_id_attestation" />
+    <feature name="android.software.verified_boot" />
+
+    <!-- Location (Q25 has GPS hardware) -->
+    <feature name="android.hardware.location.gps" />
+    <feature name="android.hardware.location.network" />
 </permissions>
