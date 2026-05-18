@@ -1,5 +1,5 @@
 # Android Auto / Daily Driver
 
-**Status:** Planned (Milestone 6)
+**Status:** Implemented (Milestone 6)
 
-Commands: `q25ctl daily-driver apply`, `q25ctl android-auto verify`
+Commands: `q25ctl google verify`, `q25ctl daily-driver apply`, `q25ctl android-auto verify`, `q25ctl support-bundle`

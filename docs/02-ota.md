@@ -1,6 +1,6 @@
 # OTA Update
 
-**Status:** Planned (Milestone 2)
+**Status:** Implemented (Milestone 2)
 
 Commands: `q25ctl ota prepare`, `q25ctl ota verify`
 

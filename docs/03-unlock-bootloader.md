@@ -1,6 +1,6 @@
 # Bootloader Unlock
 
-**Status:** Planned (Milestone 2)
+**Status:** Implemented (Milestone 2)
 
 Command: `q25ctl bootloader unlock`
 
