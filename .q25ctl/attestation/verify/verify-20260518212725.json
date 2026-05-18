@@ -1,0 +1,107 @@
+{
+  "timestamp": "2026-05-18T21:27:23.620970+00:00",
+  "mode": "ben-fix",
+  "verdict": "HARD_FAIL",
+  "checks": [
+    {
+      "name": "module:busybox-ndk",
+      "status": "FAIL",
+      "message": "Module 'busybox-ndk' not found in /data/adb/modules/",
+      "remediation": "Deploy the 'busybox-ndk' module with `q25ctl attestation deploy --mode <mode>`"
+    },
+    {
+      "name": "boot:busybox-ndk",
+      "status": "FAIL",
+      "message": "Module 'busybox-ndk' module.prop not readable — may not have survived reboot",
+      "remediation": "Reboot device and re-run verify. If still failing, re-deploy modules."
+    },
+    {
+      "name": "module:zygisknext",
+      "status": "FAIL",
+      "message": "Module 'zygisknext' not found in /data/adb/modules/",
+      "remediation": "Deploy the 'zygisknext' module with `q25ctl attestation deploy --mode <mode>`"
+    },
+    {
+      "name": "boot:zygisknext",
+      "status": "FAIL",
+      "message": "Module 'zygisknext' module.prop not readable — may not have survived reboot",
+      "remediation": "Reboot device and re-run verify. If still failing, re-deploy modules."
+    },
+    {
+      "name": "module:pif",
+      "status": "FAIL",
+      "message": "Module 'pif' not found in /data/adb/modules/",
+      "remediation": "Deploy the 'pif' module with `q25ctl attestation deploy --mode <mode>`"
+    },
+    {
+      "name": "boot:pif",
+      "status": "FAIL",
+      "message": "Module 'pif' module.prop not readable — may not have survived reboot",
+      "remediation": "Reboot device and re-run verify. If still failing, re-deploy modules."
+    },
+    {
+      "name": "module:tricky_store",
+      "status": "FAIL",
+      "message": "Module 'tricky_store' not found in /data/adb/modules/",
+      "remediation": "Deploy the 'tricky_store' module with `q25ctl attestation deploy --mode <mode>`"
+    },
+    {
+      "name": "boot:tricky_store",
+      "status": "FAIL",
+      "message": "Module 'tricky_store' module.prop not readable — may not have survived reboot",
+      "remediation": "Reboot device and re-run verify. If still failing, re-deploy modules."
+    },
+    {
+      "name": "module:tricky_addon",
+      "status": "FAIL",
+      "message": "Module 'tricky_addon' not found in /data/adb/modules/",
+      "remediation": "Deploy the 'tricky_addon' module with `q25ctl attestation deploy --mode <mode>`"
+    },
+    {
+      "name": "boot:tricky_addon",
+      "status": "FAIL",
+      "message": "Module 'tricky_addon' module.prop not readable — may not have survived reboot",
+      "remediation": "Reboot device and re-run verify. If still failing, re-deploy modules."
+    },
+    {
+      "name": "play_store",
+      "status": "SOFT_FAIL",
+      "message": "Play Store is installed but certification state could not be parsed automatically",
+      "remediation": "Open Play Store > Settings > About and check 'Play Integrity' status manually. Run `q25ctl attestation assist --mode ben-fix` and follow the Play Store debug step."
+    },
+    {
+      "name": "key_attestation",
+      "status": "WARN",
+      "message": "KeyAttestation app (eu.chainfire.openauth) not installed",
+      "remediation": "Install KeyAttestation APK from analysis/ben-fix/ to validate keybox and attestation chain."
+    },
+    {
+      "name": "native_detector",
+      "status": "WARN",
+      "message": "No root detection or key attestation helper app found",
+      "remediation": "Install KeyAttestation or native-root-detector APK from analysis/ben-fix/ for manual validation."
+    },
+    {
+      "name": "gsf_droidguard",
+      "status": "PASS",
+      "message": "DroidGuard interaction detected (1 recent event(s))",
+      "remediation": null
+    }
+  ],
+  "raw_logs": {
+    "module_busybox-ndk": "Module 'busybox-ndk' not found in /data/adb/modules/",
+    "boot_busybox-ndk": "Module 'busybox-ndk' module.prop not readable — may not have survived reboot",
+    "module_zygisknext": "Module 'zygisknext' not found in /data/adb/modules/",
+    "boot_zygisknext": "Module 'zygisknext' module.prop not readable — may not have survived reboot",
+    "module_pif": "Module 'pif' not found in /data/adb/modules/",
+    "boot_pif": "Module 'pif' module.prop not readable — may not have survived reboot",
+    "module_tricky_store": "Module 'tricky_store' not found in /data/adb/modules/",
+    "boot_tricky_store": "Module 'tricky_store' module.prop not readable — may not have survived reboot",
+    "module_tricky_addon": "Module 'tricky_addon' not found in /data/adb/modules/",
+    "boot_tricky_addon": "Module 'tricky_addon' module.prop not readable — may not have survived reboot",
+    "play_store_cert": "Play Store is installed but certification state could not be parsed automatically",
+    "key_attestation": "KeyAttestation app (eu.chainfire.openauth) not installed",
+    "native_detector": "No root detection or key attestation helper app found",
+    "gsf_droidguard": "DroidGuard interaction detected (1 recent event(s))"
+  }
+}

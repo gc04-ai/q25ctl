@@ -1,0 +1,24 @@
+{
+  "timestamp": "20260518-212711",
+  "commands": {
+    "getprop": true,
+    "pm-list-packages": true,
+    "pm-list-packages-f": true,
+    "pm-list-features": true,
+    "settings-global": true,
+    "settings-secure": true,
+    "settings-system": true,
+    "dev-block-by-name": true,
+    "proc-partitions": false,
+    "mount": true,
+    "wm-size": true,
+    "wm-density": true,
+    "dumpsys-display": true,
+    "dumpsys-battery": true,
+    "dumpsys-telephony-registry": true,
+    "dumpsys-iphonesubinfo": true,
+    "dumpsys-usb": true,
+    "dumpsys-bluetooth-manager": true,
+    "dumpsys-location": true
+  }
+}

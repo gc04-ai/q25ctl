@@ -1,0 +1,13 @@
+2026-05-18 12:50:59,106 [ERROR] Unexpected error
+Traceback (most recent call last):
+  File "/Users/chris/dev/q25-day0/q25ctl/cli.py", line 361, in main
+    return cmd_attestation_assist(runner, mode=args.mode, yes=args.yes)
+  File "/Users/chris/dev/q25-day0/q25ctl/attestation.py", line 210, in cmd_attestation_assist
+    rc = run_attestation_assist(runner, mode=mode, yes=yes)
+  File "/Users/chris/dev/q25-day0/q25ctl/attestation_assist.py", line 181, in run_attestation_assist
+    ok = _confirm_step(step, yes_mode=yes)
+  File "/Users/chris/dev/q25-day0/q25ctl/attestation_assist.py", line 145, in _confirm_step
+    response = input("  Confirm this step is complete? [Y/n]: ").strip().lower()
+  File "/Users/chris/Library/Python/3.9/lib/python/site-packages/_pytest/capture.py", line 229, in read
+    raise OSError(
+OSError: pytest: reading from stdin while output is captured!  Consider using `-s`.

@@ -1,0 +1,15 @@
+{
+  "getprop-full": true,
+  "pm-list-features": true,
+  "settings-secure-android-id": true,
+  "ro-build-fingerprint": true,
+  "ro-build-characteristics": true,
+  "ro-build-version-sdk": true,
+  "ro-vendor-build-version-sdk": true,
+  "ro-build-version-security-patch": true,
+  "ro-product-manufacturer": true,
+  "ro-product-brand": true,
+  "ro-product-model": true,
+  "ro-product-name": true,
+  "ro-product-device": true
+}

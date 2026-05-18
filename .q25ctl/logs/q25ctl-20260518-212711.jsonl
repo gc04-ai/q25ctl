@@ -1,0 +1,6 @@
+{"ts": "2026-05-18T21:27:11.114124+00:00", "event": "cli_invocation", "command": "doctor", "dry_run": false}
+{"ts": "2026-05-18T21:27:11.115287+00:00", "event": "doctor_start"}
+{"ts": "2026-05-18T21:27:11.757494+00:00", "event": "cli_invocation", "command": "baseline", "dry_run": false}
+{"ts": "2026-05-18T21:27:11.758186+00:00", "event": "baseline_start"}
+{"ts": "2026-05-18T21:27:12.095850+00:00", "event": "doctor_complete", "checks": 10, "failures": 0}
+{"ts": "2026-05-18T21:27:13.661734+00:00", "event": "baseline_complete", "path": ".q25ctl/backups/20260518-212711", "ok": 18, "total": 19}

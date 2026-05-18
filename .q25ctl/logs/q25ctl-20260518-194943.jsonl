@@ -1,0 +1,14 @@
+{"ts": "2026-05-18T19:49:43.002853+00:00", "event": "cli_invocation", "command": "keyboard", "dry_run": false}
+{"ts": "2026-05-18T19:49:43.010594+00:00", "event": "cli_invocation", "command": "imei", "dry_run": true}
+{"ts": "2026-05-18T19:49:43.018122+00:00", "event": "cli_invocation", "command": "imei", "dry_run": true}
+{"ts": "2026-05-18T19:49:43.025317+00:00", "event": "cli_invocation", "command": "imei", "dry_run": true}
+{"ts": "2026-05-18T19:49:43.035671+00:00", "event": "cli_invocation", "command": "imei", "dry_run": false}
+{"ts": "2026-05-18T19:49:43.044093+00:00", "event": "cli_invocation", "command": "rcs", "dry_run": false}
+{"ts": "2026-05-18T19:49:43.051340+00:00", "event": "cli_invocation", "command": "rcs", "dry_run": false}
+{"ts": "2026-05-18T19:49:43.059584+00:00", "event": "cli_invocation", "command": "rcs", "dry_run": true}
+{"ts": "2026-05-18T19:49:43.068971+00:00", "event": "cli_invocation", "command": "google", "dry_run": true}
+{"ts": "2026-05-18T19:49:43.077016+00:00", "event": "cli_invocation", "command": "daily-driver", "dry_run": false}
+{"ts": "2026-05-18T19:49:43.085469+00:00", "event": "cli_invocation", "command": "support-bundle", "dry_run": false}
+{"ts": "2026-05-18T19:49:43.093897+00:00", "event": "cli_invocation", "command": "integrity", "dry_run": true}
+{"ts": "2026-05-18T19:49:43.102452+00:00", "event": "cli_invocation", "command": "resume", "dry_run": false}
+{"ts": "2026-05-18T19:49:43.111487+00:00", "event": "cli_invocation", "command": "resume", "dry_run": false}

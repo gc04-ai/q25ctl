@@ -1,0 +1,1365 @@
+[
+  {
+    "deployment_id": "deploy-20260518194713",
+    "timestamp": "2026-05-18T19:47:13.065466+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "skipped": [],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518194713",
+    "timestamp": "2026-05-18T19:47:13.097320+00:00",
+    "mode": "baseline",
+    "artifact_keys": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": "/tmp/keybox.xml",
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518194713",
+    "timestamp": "2026-05-18T19:47:13.137970+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [
+      "playcurlnext"
+    ],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": true
+  },
+  {
+    "deployment_id": "deploy-20260518194729",
+    "timestamp": "2026-05-18T19:47:29.570012+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518194729",
+    "timestamp": "2026-05-18T19:47:29.608803+00:00",
+    "mode": "baseline",
+    "artifact_keys": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": "/tmp/keybox.xml",
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518194729",
+    "timestamp": "2026-05-18T19:47:29.649176+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": true
+  },
+  {
+    "deployment_id": "deploy-20260518194733",
+    "timestamp": "2026-05-18T19:47:33.033379+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518194733",
+    "timestamp": "2026-05-18T19:47:33.066020+00:00",
+    "mode": "baseline",
+    "artifact_keys": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": "/tmp/keybox.xml",
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518194733",
+    "timestamp": "2026-05-18T19:47:33.107662+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": true
+  },
+  {
+    "deployment_id": "deploy-20260518194924",
+    "timestamp": "2026-05-18T19:49:24.168272+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518194924",
+    "timestamp": "2026-05-18T19:49:24.201551+00:00",
+    "mode": "baseline",
+    "artifact_keys": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": "/tmp/keybox.xml",
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518194924",
+    "timestamp": "2026-05-18T19:49:24.244172+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": true
+  },
+  {
+    "deployment_id": "deploy-20260518194942",
+    "timestamp": "2026-05-18T19:49:42.630633+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518194942",
+    "timestamp": "2026-05-18T19:49:42.663280+00:00",
+    "mode": "baseline",
+    "artifact_keys": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": "/tmp/keybox.xml",
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518194942",
+    "timestamp": "2026-05-18T19:49:42.702911+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": true
+  },
+  {
+    "deployment_id": "deploy-20260518195059",
+    "timestamp": "2026-05-18T19:50:59.014525+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518195059",
+    "timestamp": "2026-05-18T19:50:59.048079+00:00",
+    "mode": "baseline",
+    "artifact_keys": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": "/tmp/keybox.xml",
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518195059",
+    "timestamp": "2026-05-18T19:50:59.089305+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": true
+  },
+  {
+    "deployment_id": "deploy-20260518195111",
+    "timestamp": "2026-05-18T19:51:11.200058+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518195111",
+    "timestamp": "2026-05-18T19:51:11.232568+00:00",
+    "mode": "baseline",
+    "artifact_keys": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": "/tmp/keybox.xml",
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518195111",
+    "timestamp": "2026-05-18T19:51:11.273205+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": true
+  },
+  {
+    "deployment_id": "deploy-20260518195124",
+    "timestamp": "2026-05-18T19:51:24.783711+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518195124",
+    "timestamp": "2026-05-18T19:51:24.817113+00:00",
+    "mode": "baseline",
+    "artifact_keys": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": "/tmp/keybox.xml",
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518195124",
+    "timestamp": "2026-05-18T19:51:24.859393+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": true
+  },
+  {
+    "deployment_id": "deploy-20260518195446",
+    "timestamp": "2026-05-18T19:54:46.075512+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518195446",
+    "timestamp": "2026-05-18T19:54:46.109029+00:00",
+    "mode": "baseline",
+    "artifact_keys": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": "/tmp/keybox.xml",
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518195446",
+    "timestamp": "2026-05-18T19:54:46.150333+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": true
+  },
+  {
+    "deployment_id": "deploy-20260518195504",
+    "timestamp": "2026-05-18T19:55:04.496577+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518195504",
+    "timestamp": "2026-05-18T19:55:04.535103+00:00",
+    "mode": "baseline",
+    "artifact_keys": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": "/tmp/keybox.xml",
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518195504",
+    "timestamp": "2026-05-18T19:55:04.576356+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": true
+  },
+  {
+    "deployment_id": "deploy-20260518195523",
+    "timestamp": "2026-05-18T19:55:23.672352+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518195523",
+    "timestamp": "2026-05-18T19:55:23.706648+00:00",
+    "mode": "baseline",
+    "artifact_keys": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": "/tmp/keybox.xml",
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518195523",
+    "timestamp": "2026-05-18T19:55:23.748749+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": true
+  },
+  {
+    "deployment_id": "deploy-20260518195526",
+    "timestamp": "2026-05-18T19:55:26.886488+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518195526",
+    "timestamp": "2026-05-18T19:55:26.919766+00:00",
+    "mode": "baseline",
+    "artifact_keys": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": "/tmp/keybox.xml",
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518195526",
+    "timestamp": "2026-05-18T19:55:26.960672+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": true
+  },
+  {
+    "deployment_id": "deploy-20260518195715",
+    "timestamp": "2026-05-18T19:57:15.084413+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518195715",
+    "timestamp": "2026-05-18T19:57:15.117466+00:00",
+    "mode": "baseline",
+    "artifact_keys": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": "/tmp/keybox.xml",
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518195715",
+    "timestamp": "2026-05-18T19:57:15.158752+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": true
+  },
+  {
+    "deployment_id": "deploy-20260518200401",
+    "timestamp": "2026-05-18T20:04:01.337552+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "abc",
+      "zygisknext": "abc",
+      "pif": "abc",
+      "tricky_store": "abc",
+      "tricky_addon": "abc",
+      "playcurlnext": "abc"
+    },
+    "installed": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "skipped": [],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518200401",
+    "timestamp": "2026-05-18T20:04:01.347479+00:00",
+    "mode": "baseline",
+    "artifact_keys": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "abc",
+      "zygisknext": "abc",
+      "pif": "abc",
+      "tricky_store": "abc",
+      "tricky_addon": "abc",
+      "playcurlnext": "abc"
+    },
+    "installed": [],
+    "skipped": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": "/tmp/kb.xml",
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518200404",
+    "timestamp": "2026-05-18T20:04:04.840559+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "skipped": [],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518200404",
+    "timestamp": "2026-05-18T20:04:04.874118+00:00",
+    "mode": "baseline",
+    "artifact_keys": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon"
+    ],
+    "status": "success",
+    "keybox_path": "/tmp/keybox.xml",
+    "playcurlnext_enabled": false
+  },
+  {
+    "deployment_id": "deploy-20260518200404",
+    "timestamp": "2026-05-18T20:04:04.916364+00:00",
+    "mode": "ben-fix",
+    "artifact_keys": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "artifact_hashes": {
+      "busybox_ndk": "8c579dd6100e2be9d8f1720b070bcc227fe41e5501627b72669fffc471761dc7",
+      "zygisknext": "6eedf9401eeb0778febee48f08af8ea517208ceb31f644715e24ca2a57b59425",
+      "pif": "3bd4d59fde43e1def793012415d1af544fd0d94ad91dbcfd4c79c4f939ebe412",
+      "tricky_store": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+      "tricky_addon": "6930657df71410c348fe81c1feb77792c4c0783902a2e5e863117ca2c66c839a",
+      "playcurlnext": "2115503b9b1569f1667a22bf290c6a496e0199ac783828b20a4968280b9a4972"
+    },
+    "installed": [],
+    "skipped": [
+      "busybox_ndk",
+      "zygisknext",
+      "pif",
+      "tricky_store",
+      "tricky_addon",
+      "playcurlnext"
+    ],
+    "status": "success",
+    "keybox_path": null,
+    "playcurlnext_enabled": true
+  }
+]

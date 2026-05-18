@@ -1,0 +1,3 @@
+{"ts": "2026-05-18T21:25:24.641360+00:00", "event": "cli_invocation", "command": "baseline", "dry_run": false}
+{"ts": "2026-05-18T21:25:24.642199+00:00", "event": "baseline_start"}
+{"ts": "2026-05-18T21:25:29.122644+00:00", "event": "baseline_complete", "path": ".q25ctl/backups/20260518-212524", "ok": 18, "total": 19}

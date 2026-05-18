@@ -1,0 +1,6 @@
+total 0
+drwxr-xr-x 2 root root  100 2026-05-18 14:23 .
+drwxr-xr-x 6 root root 2020 2026-05-18 14:23 ..
+lrwxrwxrwx 1 root root   15 2026-05-18 14:23 super -> /dev/block/vda2
+lrwxrwxrwx 1 root root   15 2026-05-18 14:23 vbmeta -> /dev/block/vda1
+lrwxrwxrwx 1 root root   14 2026-05-18 14:23 vda -> /dev/block/vda

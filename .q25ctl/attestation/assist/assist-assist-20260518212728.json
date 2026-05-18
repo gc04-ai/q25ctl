@@ -1,0 +1,66 @@
+{
+  "session_id": "assist-20260518212728",
+  "mode": "ben-fix",
+  "timestamp": "2026-05-18T21:27:28.767802+00:00",
+  "completed": true,
+  "confirmed_count": 8,
+  "total_steps": 8,
+  "steps": [
+    {
+      "step_id": "open_tricky_store",
+      "title": "Open Tricky Store",
+      "instructions": "1. Launch Tricky Store on the device.\n2. Grant root/superuser permissions if prompted.",
+      "confirmed": true,
+      "detail": ""
+    },
+    {
+      "step_id": "bulk_select_packages",
+      "title": "Bulk-select and deselect packages",
+      "instructions": "1. In Tricky Store, tap 'Select all' to bulk-select packages.\n2. Tap 'Deselect unnecessary' to trim the target list.\n3. Verify that Google Play Services, Play Store, and target apps remain selected.",
+      "confirmed": true,
+      "detail": ""
+    },
+    {
+      "step_id": "valid_keystore",
+      "title": "Set valid keystore",
+      "instructions": "1. In Tricky Store, find the 'Valid keystore' option.\n2. Select the keystore that matches your keybox.\n3. Confirm the selection is applied.",
+      "confirmed": true,
+      "detail": ""
+    },
+    {
+      "step_id": "security_patch_date",
+      "title": "Set security patch date",
+      "instructions": "1. In Tricky Store, locate the 'Set security patch' option.\n2. Set the date to match your device's current security patch level.\n3. Tap 'Get date' to verify the value is stored correctly.",
+      "confirmed": true,
+      "detail": ""
+    },
+    {
+      "step_id": "pif_refresh",
+      "title": "PIF refresh / manual action",
+      "instructions": "1. Open Play Integrity Fork app (or module UI).\n2. Tap 'Refresh' or 'Force update' to push current props.\n3. Wait for confirmation message.",
+      "confirmed": true,
+      "detail": ""
+    },
+    {
+      "step_id": "play_store_debug",
+      "title": "Play Store debug checks",
+      "instructions": "1. Open Play Store > Settings > About.\n2. Tap 'Play Store version' repeatedly to reveal debug menu.\n3. Check 'Play Integrity' status in debug menu.\n4. Confirm device is listed as 'Certified'.",
+      "confirmed": true,
+      "detail": ""
+    },
+    {
+      "step_id": "key_attestation_verify",
+      "title": "Verify with KeyAttestation + root detector",
+      "instructions": "1. Launch KeyAttestation app.\n2. Run a full attestation check.\n3. Launch native root detector app.\n4. Verify both tools report expected pass/safe status.",
+      "confirmed": true,
+      "detail": ""
+    },
+    {
+      "step_id": "playcurlnext_optional",
+      "title": "(Optional) Install playcurlNEXT",
+      "instructions": "1. If playcurlNEXT was deployed, install/activate the module.\n2. Configure periodic background refresh if desired.\n3. This step is optional and can be deferred.",
+      "confirmed": true,
+      "detail": ""
+    }
+  ]
+}

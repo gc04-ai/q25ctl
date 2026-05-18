@@ -1,0 +1,121 @@
+2026-05-18 12:51:11,288 [ERROR] Unexpected error
+Traceback (most recent call last):
+  File "/Users/chris/dev/q25-day0/q25ctl/cli.py", line 352, in main
+    state = ProvisionState.load(args.state_path)
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 82, in load
+    instance.save()
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 92, in save
+    tmp.replace(self.path)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1385, in replace
+    self._accessor.replace(self, target)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_ben_fi0/state.json.tmp' -> '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_ben_fi0/state.json'
+2026-05-18 12:51:11,288 [ERROR] Unexpected error
+Traceback (most recent call last):
+  File "/Users/chris/dev/q25-day0/q25ctl/cli.py", line 352, in main
+    state = ProvisionState.load(args.state_path)
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 82, in load
+    instance.save()
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 92, in save
+    tmp.replace(self.path)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1385, in replace
+    self._accessor.replace(self, target)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_ben_fi0/state.json.tmp' -> '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_ben_fi0/state.json'
+2026-05-18 12:51:11,288 [ERROR] Unexpected error
+Traceback (most recent call last):
+  File "/Users/chris/dev/q25-day0/q25ctl/cli.py", line 352, in main
+    state = ProvisionState.load(args.state_path)
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 82, in load
+    instance.save()
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 92, in save
+    tmp.replace(self.path)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1385, in replace
+    self._accessor.replace(self, target)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_ben_fi0/state.json.tmp' -> '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_ben_fi0/state.json'
+2026-05-18 12:51:11,288 [ERROR] Unexpected error
+Traceback (most recent call last):
+  File "/Users/chris/dev/q25-day0/q25ctl/cli.py", line 352, in main
+    state = ProvisionState.load(args.state_path)
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 82, in load
+    instance.save()
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 92, in save
+    tmp.replace(self.path)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1385, in replace
+    self._accessor.replace(self, target)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_ben_fi0/state.json.tmp' -> '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_ben_fi0/state.json'
+2026-05-18 12:51:11,288 [ERROR] Unexpected error
+Traceback (most recent call last):
+  File "/Users/chris/dev/q25-day0/q25ctl/cli.py", line 352, in main
+    state = ProvisionState.load(args.state_path)
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 82, in load
+    instance.save()
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 92, in save
+    tmp.replace(self.path)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1385, in replace
+    self._accessor.replace(self, target)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_ben_fi0/state.json.tmp' -> '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_ben_fi0/state.json'
+2026-05-18 12:51:11,322 [ERROR] Unexpected error
+Traceback (most recent call last):
+  File "/Users/chris/dev/q25-day0/q25ctl/cli.py", line 352, in main
+    state = ProvisionState.load(args.state_path)
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 82, in load
+    instance.save()
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 92, in save
+    tmp.replace(self.path)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1385, in replace
+    self._accessor.replace(self, target)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_yes_mo0/state.json.tmp' -> '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_yes_mo0/state.json'
+2026-05-18 12:51:11,322 [ERROR] Unexpected error
+Traceback (most recent call last):
+  File "/Users/chris/dev/q25-day0/q25ctl/cli.py", line 352, in main
+    state = ProvisionState.load(args.state_path)
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 82, in load
+    instance.save()
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 92, in save
+    tmp.replace(self.path)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1385, in replace
+    self._accessor.replace(self, target)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_yes_mo0/state.json.tmp' -> '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_yes_mo0/state.json'
+2026-05-18 12:51:11,322 [ERROR] Unexpected error
+Traceback (most recent call last):
+  File "/Users/chris/dev/q25-day0/q25ctl/cli.py", line 352, in main
+    state = ProvisionState.load(args.state_path)
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 82, in load
+    instance.save()
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 92, in save
+    tmp.replace(self.path)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1385, in replace
+    self._accessor.replace(self, target)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_yes_mo0/state.json.tmp' -> '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_yes_mo0/state.json'
+2026-05-18 12:51:11,322 [ERROR] Unexpected error
+Traceback (most recent call last):
+  File "/Users/chris/dev/q25-day0/q25ctl/cli.py", line 352, in main
+    state = ProvisionState.load(args.state_path)
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 82, in load
+    instance.save()
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 92, in save
+    tmp.replace(self.path)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1385, in replace
+    self._accessor.replace(self, target)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_yes_mo0/state.json.tmp' -> '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_yes_mo0/state.json'
+2026-05-18 12:51:11,322 [ERROR] Unexpected error
+Traceback (most recent call last):
+  File "/Users/chris/dev/q25-day0/q25ctl/cli.py", line 352, in main
+    state = ProvisionState.load(args.state_path)
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 82, in load
+    instance.save()
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 92, in save
+    tmp.replace(self.path)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1385, in replace
+    self._accessor.replace(self, target)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_yes_mo0/state.json.tmp' -> '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_yes_mo0/state.json'
+2026-05-18 12:51:11,322 [ERROR] Unexpected error
+Traceback (most recent call last):
+  File "/Users/chris/dev/q25-day0/q25ctl/cli.py", line 352, in main
+    state = ProvisionState.load(args.state_path)
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 82, in load
+    instance.save()
+  File "/Users/chris/dev/q25-day0/q25ctl/state.py", line 92, in save
+    tmp.replace(self.path)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1385, in replace
+    self._accessor.replace(self, target)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_yes_mo0/state.json.tmp' -> '/private/var/folders/4g/0xpt21ts2s1f87s1347vl7dm0000gn/T/pytest-of-chris/pytest-25/test_attestation_assist_yes_mo0/state.json'

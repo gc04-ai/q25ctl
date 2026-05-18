@@ -1,0 +1,35 @@
+{"ts": "2026-05-18T19:51:11.174043+00:00", "event": "cli_invocation", "command": "attestation", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.207098+00:00", "event": "cli_invocation", "command": "attestation", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.240305+00:00", "event": "cli_invocation", "command": "attestation", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.248456+00:00", "event": "cli_invocation", "command": "attestation", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.288650+00:00", "event": "cli_invocation", "command": "attestation", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.291708+00:00", "event": "internal_error", "command": "attestation"}
+{"ts": "2026-05-18T19:51:11.321909+00:00", "event": "cli_invocation", "command": "attestation", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.322593+00:00", "event": "internal_error", "command": "attestation"}
+{"ts": "2026-05-18T19:51:11.339413+00:00", "event": "cli_invocation", "command": "attestation", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.348220+00:00", "event": "cli_invocation", "command": "attestation", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.363066+00:00", "event": "cli_invocation", "command": "attestation", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.471142+00:00", "event": "cli_invocation", "command": "guided", "dry_run": false}
+{"ts": "2026-05-18T19:51:11.479327+00:00", "event": "cli_invocation", "command": "guided", "dry_run": false}
+{"ts": "2026-05-18T19:51:11.486616+00:00", "event": "cli_invocation", "command": "guided", "dry_run": false}
+{"ts": "2026-05-18T19:51:11.566611+00:00", "event": "cli_invocation", "command": "factory-reset", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.573721+00:00", "event": "cli_invocation", "command": "factory-reset", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.583332+00:00", "event": "cli_invocation", "command": "bootloader", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.590649+00:00", "event": "cli_invocation", "command": "root", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.601729+00:00", "event": "cli_invocation", "command": "root", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.610404+00:00", "event": "cli_invocation", "command": "keyboard", "dry_run": false}
+{"ts": "2026-05-18T19:51:11.618719+00:00", "event": "cli_invocation", "command": "keyboard", "dry_run": false}
+{"ts": "2026-05-18T19:51:11.628799+00:00", "event": "cli_invocation", "command": "keyboard", "dry_run": false}
+{"ts": "2026-05-18T19:51:11.636724+00:00", "event": "cli_invocation", "command": "imei", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.646582+00:00", "event": "cli_invocation", "command": "imei", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.654112+00:00", "event": "cli_invocation", "command": "imei", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.663957+00:00", "event": "cli_invocation", "command": "imei", "dry_run": false}
+{"ts": "2026-05-18T19:51:11.672505+00:00", "event": "cli_invocation", "command": "rcs", "dry_run": false}
+{"ts": "2026-05-18T19:51:11.681403+00:00", "event": "cli_invocation", "command": "rcs", "dry_run": false}
+{"ts": "2026-05-18T19:51:11.690794+00:00", "event": "cli_invocation", "command": "rcs", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.699754+00:00", "event": "cli_invocation", "command": "google", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.707516+00:00", "event": "cli_invocation", "command": "daily-driver", "dry_run": false}
+{"ts": "2026-05-18T19:51:11.717149+00:00", "event": "cli_invocation", "command": "support-bundle", "dry_run": false}
+{"ts": "2026-05-18T19:51:11.726353+00:00", "event": "cli_invocation", "command": "integrity", "dry_run": true}
+{"ts": "2026-05-18T19:51:11.743080+00:00", "event": "cli_invocation", "command": "resume", "dry_run": false}
+{"ts": "2026-05-18T19:51:11.751544+00:00", "event": "cli_invocation", "command": "resume", "dry_run": false}

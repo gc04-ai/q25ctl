@@ -1,0 +1,10 @@
+{"ts": "2026-05-18T19:55:04.450845+00:00", "event": "cli_invocation", "command": "attestation", "dry_run": true}
+{"ts": "2026-05-18T19:55:04.505124+00:00", "event": "cli_invocation", "command": "attestation", "dry_run": true}
+{"ts": "2026-05-18T19:55:04.543522+00:00", "event": "cli_invocation", "command": "attestation", "dry_run": true}
+{"ts": "2026-05-18T19:55:04.550992+00:00", "event": "cli_invocation", "command": "attestation", "dry_run": true}
+{"ts": "2026-05-18T19:55:04.602809+00:00", "event": "cli_invocation", "command": "attestation", "dry_run": true}
+{"ts": "2026-05-18T19:55:04.617063+00:00", "event": "cli_invocation", "command": "attestation", "dry_run": true}
+{"ts": "2026-05-18T19:55:04.635323+00:00", "event": "cli_invocation", "command": "attestation", "dry_run": true}
+{"ts": "2026-05-18T19:55:04.638317+00:00", "event": "internal_error", "command": "attestation"}
+{"ts": "2026-05-18T19:55:04.670005+00:00", "event": "cli_invocation", "command": "attestation", "dry_run": true}
+{"ts": "2026-05-18T19:55:04.685089+00:00", "event": "cli_invocation", "command": "attestation", "dry_run": true}

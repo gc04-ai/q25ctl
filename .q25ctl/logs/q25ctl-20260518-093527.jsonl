@@ -1,0 +1,4 @@
+{"ts": "2026-05-18T09:35:27.001656+00:00", "event": "cli_invocation", "command": "support-bundle", "dry_run": false}
+{"ts": "2026-05-18T09:35:27.008757+00:00", "event": "cli_invocation", "command": "integrity", "dry_run": true}
+{"ts": "2026-05-18T09:35:27.015851+00:00", "event": "cli_invocation", "command": "resume", "dry_run": false}
+{"ts": "2026-05-18T09:35:27.022966+00:00", "event": "cli_invocation", "command": "resume", "dry_run": false}

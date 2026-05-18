@@ -1,0 +1,16 @@
+{"ts": "2026-05-18T09:37:20.244641+00:00", "event": "cli_invocation", "command": "identity", "dry_run": true}
+{"ts": "2026-05-18T09:37:20.894712+00:00", "event": "cli_invocation", "command": "guided", "dry_run": false}
+{"ts": "2026-05-18T09:37:20.900864+00:00", "event": "cli_invocation", "command": "guided", "dry_run": false}
+{"ts": "2026-05-18T09:37:20.907773+00:00", "event": "cli_invocation", "command": "guided", "dry_run": false}
+{"ts": "2026-05-18T09:37:20.917881+00:00", "event": "cli_invocation", "command": "factory-reset", "dry_run": true}
+{"ts": "2026-05-18T09:37:20.924520+00:00", "event": "cli_invocation", "command": "factory-reset", "dry_run": true}
+{"ts": "2026-05-18T09:37:20.931744+00:00", "event": "cli_invocation", "command": "bootloader", "dry_run": true}
+{"ts": "2026-05-18T09:37:20.938195+00:00", "event": "cli_invocation", "command": "root", "dry_run": true}
+{"ts": "2026-05-18T09:37:20.946422+00:00", "event": "cli_invocation", "command": "root", "dry_run": true}
+{"ts": "2026-05-18T09:37:20.957561+00:00", "event": "cli_invocation", "command": "keyboard", "dry_run": false}
+{"ts": "2026-05-18T09:37:20.963702+00:00", "event": "cli_invocation", "command": "keyboard", "dry_run": false}
+{"ts": "2026-05-18T09:37:20.970681+00:00", "event": "cli_invocation", "command": "keyboard", "dry_run": false}
+{"ts": "2026-05-18T09:37:20.977537+00:00", "event": "cli_invocation", "command": "imei", "dry_run": true}
+{"ts": "2026-05-18T09:37:20.983328+00:00", "event": "cli_invocation", "command": "imei", "dry_run": true}
+{"ts": "2026-05-18T09:37:20.990586+00:00", "event": "cli_invocation", "command": "imei", "dry_run": true}
+{"ts": "2026-05-18T09:37:20.997538+00:00", "event": "cli_invocation", "command": "imei", "dry_run": false}

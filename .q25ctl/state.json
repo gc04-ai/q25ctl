@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "device": {
+    "serial": "emulator-5554",
+    "model": "sdk_gphone64_arm64",
+    "build": "sdk_gphone64_arm64-userdebug 14 UE1A.230829.050 12077443 dev-keys",
+    "androidVersion": "14"
+  },
+  "host": {
+    "os": "darwin",
+    "isWsl": false,
+    "adbPath": "/Users/chris/Library/Android/sdk/platform-tools/adb",
+    "fastbootPath": "/Users/chris/Library/Android/sdk/platform-tools/fastboot"
+  },
+  "stages": {
+    "doctor": "complete",
+    "baseline_before_ota": "failed",
+    "ota_prepare": "pending",
+    "ota_verify": "pending",
+    "factory_reset_after_ota": "pending",
+    "bootloader_unlock": "pending",
+    "baseline_after_unlock": "pending",
+    "root_prepare": "pending",
+    "root_flash": "pending",
+    "root_verify": "pending",
+    "identity_detect": "complete",
+    "identity_apply": "complete",
+    "identity_verify": "failed",
+    "keyboard_firmware": "pending",
+    "imei_remediation": "skipped",
+    "rcs_provision": "pending",
+    "google_verify": "pending",
+    "daily_driver": "pending",
+    "integrity_audit": "pending"
+  },
+  "artifacts": {
+    "baselineBeforeOta": ".q25ctl/backups/20260518-212711",
+    "baselineAfterUnlock": null,
+    "bootImage": null,
+    "patchedBootImage": null
+  },
+  "identity": {
+    "current_profile": null,
+    "previous_profile": null,
+    "apply_time_utc": null,
+    "verify_status": null,
+    "gates": {},
+    "escalation_reason": null
+  },
+  "stage_notes": {
+    "identity_detect": "Baseline captured: 13/13 commands succeeded",
+    "identity_verify": "1/3 gates passed",
+    "identity_apply": "Escalated from minimal_phone to moto_g72. Reboot required."
+  }
+}
