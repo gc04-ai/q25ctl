@@ -21,7 +21,7 @@ from q25ctl.daily_driver import cmd_daily_driver_apply
 from q25ctl.android_auto import cmd_android_auto_verify
 from q25ctl.support_bundle import cmd_support_bundle_collect
 from q25ctl.integrity import cmd_integrity_audit
-from q25ctl.artifacts import cmd_artifacts_fetch
+from q25ctl.artifacts import cmd_artifacts_fetch, cmd_artifacts_inventory
 from q25ctl.resume import cmd_resume
 from q25ctl.guided import cmd_guided
 from q25ctl.types import (
@@ -128,6 +128,9 @@ def main(argv: Optional[list[str]] = None) -> int:
     fetch = art_sub.add_parser("fetch", help="Fetch public firmware/OTA folders from Google Drive")
     fetch.add_argument("--out-dir", help="Directory to store downloaded files (default: ./firmware)")
     fetch.add_argument("--include-nogms", action="store_true", help="Also fetch optional no-GMS bundle folder")
+    inv = art_sub.add_parser("inventory", help="List folders/files visible in a Drive folder")
+    inv.add_argument("--url", help="Optional Drive folder URL (default: primary firmware bundle)")
+    inv.add_argument("--out-file", help="Write inventory text to file instead of stdout")
     integrity = sub.add_parser("integrity", help="[Milestone 7] Play Integrity audit")
     integrity_sub = integrity.add_subparsers(dest="integrity_cmd")
     integrity_sub.add_parser("audit", help="Report-only integrity/work-app audit")
@@ -260,7 +263,9 @@ def main(argv: Optional[list[str]] = None) -> int:
         if args.command == "artifacts":
             if args.artifacts_cmd == "fetch":
                 return cmd_artifacts_fetch(out_dir=args.out_dir, include_nogms=args.include_nogms)
-            print("Usage: q25ctl artifacts fetch [--out-dir DIR] [--include-nogms]")
+            if args.artifacts_cmd == "inventory":
+                return cmd_artifacts_inventory(url=args.url, out_file=args.out_file)
+            print("Usage: q25ctl artifacts {fetch|inventory}")
             return EXIT_USAGE_ERROR
 
         if args.command == "integrity":

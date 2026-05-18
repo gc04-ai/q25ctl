@@ -223,6 +223,7 @@ Community project. See source files for details.
 ```bash
 python3 -m pip install --user gdown
 q25ctl artifacts fetch --out-dir ./firmware --include-nogms
+q25ctl artifacts inventory --out-file docs/10-firmware-drive-inventory.txt
 ```
 
 If Google Drive rate-limits or blocks unauthenticated pulls, retry with a logged-in `gdown` setup or download manually from `docs/01-reference-links.md`.
