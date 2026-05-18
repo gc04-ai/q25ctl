@@ -18,6 +18,7 @@ from q25ctl.m2 import (
     cmd_root_flash,
     cmd_root_verify,
 )
+from q25ctl.m3 import cmd_keyboard_firmware
 from q25ctl.types import (
     EXIT_SUCCESS,
     EXIT_OPERATIONAL_FAILURE,
@@ -81,7 +82,10 @@ def main(argv: Optional[list[str]] = None) -> int:
     rflash = root_sub.add_parser("flash", help="Flash patched boot image")
     rflash.add_argument("--patched-boot-image", help="Path to patched boot image")
     root_sub.add_parser("verify", help="Verify root using adb shell su -c id")
-    sub.add_parser("keyboard", help="[Milestone 3] Keyboard firmware update")
+    keyboard = sub.add_parser("keyboard", help="[Milestone 3] Keyboard firmware update")
+    keyboard_sub = keyboard.add_subparsers(dest="keyboard_cmd")
+    keyboard_firmware = keyboard_sub.add_parser("firmware", help="Keyboard firmware manual assist")
+    keyboard_firmware.add_argument("--file", help="Path to keyboard firmware file")
     sub.add_parser("imei", help="[Milestone 4] IMEI commands")
     sub.add_parser("rcs", help="[Milestone 5] RCS provisioning")
     sub.add_parser("google", help="[Milestone 6] Google stack verification")
@@ -154,8 +158,15 @@ def main(argv: Optional[list[str]] = None) -> int:
             print("Usage: q25ctl root {prepare|flash|verify}")
             return EXIT_USAGE_ERROR
 
+        if args.command == "keyboard":
+            state = ProvisionState.load(args.state_path)
+            if args.keyboard_cmd == "firmware":
+                return cmd_keyboard_firmware(state, firmware_file=args.file)
+            print("Usage: q25ctl keyboard firmware --file <path>")
+            return EXIT_USAGE_ERROR
+
         if args.command in (
-            "keyboard", "imei", "rcs", "google", "daily-driver", "android-auto",
+            "imei", "rcs", "google", "daily-driver", "android-auto",
             "integrity", "support-bundle", "resume",
         ):
             placeholder_cmd(args.command)
