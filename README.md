@@ -4,7 +4,7 @@ Cross-platform Python CLI for first-boot provisioning of the Zinwa Q25/Q20 resto
 
 ## Current milestone
 
-**Milestone 4 — IMEI factory-defect remediation** (implemented)
+**Milestone 5 — RCS provisioning assist** (implemented)
 
 ## State
 
@@ -18,14 +18,16 @@ Cross-platform Python CLI for first-boot provisioning of the Zinwa Q25/Q20 resto
 - `q25ctl keyboard firmware --file <path>` — validates firmware file and prints manual update checklist with reboot reminder
 - `q25ctl imei check` — reads and reports IMEI values in masked form
 - `q25ctl imei remediate ...` — factory-defect-only gated remediation flow with strict confirmations and masking
+- `q25ctl rcs provision --phone-number +14805551234` — safe first-boot RCS provisioning checklist with retry warnings
+- `q25ctl rcs verify` — best-effort host-side verification and manual retry guidance
 
 ## Not implemented yet
 
-Milestone 5+ commands are scaffolded but not wired:
-`rcs`, `google`, `daily-driver`, `android-auto`,
+Milestone 6+ commands are scaffolded but not wired:
+`google`, `daily-driver`, `android-auto`,
 `integrity`, `support-bundle`, `resume`.
 
-RCS provisioning is not yet implemented.
+Google stack / Android Auto flows are not yet implemented.
 
 ## Supported hosts
 

@@ -20,6 +20,7 @@ from q25ctl.m2 import (
 )
 from q25ctl.m3 import cmd_keyboard_firmware
 from q25ctl.m4 import cmd_imei_check, cmd_imei_remediate
+from q25ctl.m5 import cmd_rcs_provision, cmd_rcs_verify
 from q25ctl.types import (
     EXIT_SUCCESS,
     EXIT_OPERATIONAL_FAILURE,
@@ -103,7 +104,11 @@ def main(argv: Optional[list[str]] = None) -> int:
         default="",
         help="Type APPLY-IMEI to confirm you want to apply these IMEIs",
     )
-    sub.add_parser("rcs", help="[Milestone 5] RCS provisioning")
+    rcs = sub.add_parser("rcs", help="[Milestone 5] RCS provisioning")
+    rcs_sub = rcs.add_subparsers(dest="rcs_cmd")
+    rcs_provision = rcs_sub.add_parser("provision", help="RCS first-boot provisioning guidance")
+    rcs_provision.add_argument("--phone-number", help="Phone number in E.164 format (e.g. +14805551234)")
+    rcs_sub.add_parser("verify", help="Best-effort RCS verification and retry guidance")
     sub.add_parser("google", help="[Milestone 6] Google stack verification")
     sub.add_parser("daily-driver", help="[Milestone 6] Daily driver setup")
     sub.add_parser("android-auto", help="[Milestone 6] Android Auto verification")
@@ -197,8 +202,17 @@ def main(argv: Optional[list[str]] = None) -> int:
             print("Usage: q25ctl imei {check|remediate}")
             return EXIT_USAGE_ERROR
 
+        if args.command == "rcs":
+            state = ProvisionState.load(args.state_path)
+            if args.rcs_cmd == "provision":
+                return cmd_rcs_provision(state, phone_number=args.phone_number)
+            if args.rcs_cmd == "verify":
+                return cmd_rcs_verify(runner, state)
+            print("Usage: q25ctl rcs {provision|verify}")
+            return EXIT_USAGE_ERROR
+
         if args.command in (
-            "rcs", "google", "daily-driver", "android-auto",
+            "google", "daily-driver", "android-auto",
             "integrity", "support-bundle", "resume",
         ):
             placeholder_cmd(args.command)
