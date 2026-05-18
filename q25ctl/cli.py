@@ -21,6 +21,7 @@ from q25ctl.m2 import (
 from q25ctl.m3 import cmd_keyboard_firmware
 from q25ctl.m4 import cmd_imei_check, cmd_imei_remediate
 from q25ctl.m5 import cmd_rcs_provision, cmd_rcs_verify
+from q25ctl.m6 import cmd_google_verify, cmd_daily_driver_apply, cmd_android_auto_verify, cmd_support_bundle_collect
 from q25ctl.types import (
     EXIT_SUCCESS,
     EXIT_OPERATIONAL_FAILURE,
@@ -109,11 +110,20 @@ def main(argv: Optional[list[str]] = None) -> int:
     rcs_provision = rcs_sub.add_parser("provision", help="RCS first-boot provisioning guidance")
     rcs_provision.add_argument("--phone-number", help="Phone number in E.164 format (e.g. +14805551234)")
     rcs_sub.add_parser("verify", help="Best-effort RCS verification and retry guidance")
-    sub.add_parser("google", help="[Milestone 6] Google stack verification")
-    sub.add_parser("daily-driver", help="[Milestone 6] Daily driver setup")
-    sub.add_parser("android-auto", help="[Milestone 6] Android Auto verification")
+    google = sub.add_parser("google", help="[Milestone 6] Google stack verification")
+    google_sub = google.add_subparsers(dest="google_cmd")
+    google_sub.add_parser("verify", help="Verify core Google stack packages")
+
+    daily = sub.add_parser("daily-driver", help="[Milestone 6] Daily driver setup")
+    daily_sub = daily.add_subparsers(dest="daily_cmd")
+    daily_sub.add_parser("apply", help="Show and track daily-driver checklist")
+
+    aa = sub.add_parser("android-auto", help="[Milestone 6] Android Auto verification")
+    aa_sub = aa.add_subparsers(dest="aa_cmd")
+    aa_sub.add_parser("verify", help="Best-effort Android Auto verify")
     sub.add_parser("integrity", help="[Milestone 7] Play Integrity audit")
-    sub.add_parser("support-bundle", help="Collect support bundle")
+    sb = sub.add_parser("support-bundle", help="Collect support bundle")
+    sb.add_argument("--out-dir", help="Optional output directory for support bundle")
     sub.add_parser("resume", help="Show next action from saved state")
 
     try:
@@ -211,9 +221,33 @@ def main(argv: Optional[list[str]] = None) -> int:
             print("Usage: q25ctl rcs {provision|verify}")
             return EXIT_USAGE_ERROR
 
+        if args.command == "google":
+            state = ProvisionState.load(args.state_path)
+            if args.google_cmd == "verify":
+                return cmd_google_verify(runner, state)
+            print("Usage: q25ctl google verify")
+            return EXIT_USAGE_ERROR
+
+        if args.command == "daily-driver":
+            state = ProvisionState.load(args.state_path)
+            if args.daily_cmd == "apply":
+                return cmd_daily_driver_apply(state)
+            print("Usage: q25ctl daily-driver apply")
+            return EXIT_USAGE_ERROR
+
+        if args.command == "android-auto":
+            state = ProvisionState.load(args.state_path)
+            if args.aa_cmd == "verify":
+                return cmd_android_auto_verify(runner, state)
+            print("Usage: q25ctl android-auto verify")
+            return EXIT_USAGE_ERROR
+
+        if args.command == "support-bundle":
+            state = ProvisionState.load(args.state_path)
+            return cmd_support_bundle_collect(state, out_dir=args.out_dir)
+
         if args.command in (
-            "google", "daily-driver", "android-auto",
-            "integrity", "support-bundle", "resume",
+            "integrity", "resume",
         ):
             placeholder_cmd(args.command)
             return EXIT_SUCCESS

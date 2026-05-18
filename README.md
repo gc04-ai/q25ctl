@@ -4,7 +4,7 @@ Cross-platform Python CLI for first-boot provisioning of the Zinwa Q25/Q20 resto
 
 ## Current milestone
 
-**Milestone 5 — RCS provisioning assist** (implemented)
+**Milestone 6 — Google / daily-driver / Android Auto / support bundle** (implemented)
 
 ## State
 
@@ -20,14 +20,17 @@ Cross-platform Python CLI for first-boot provisioning of the Zinwa Q25/Q20 resto
 - `q25ctl imei remediate ...` — factory-defect-only gated remediation flow with strict confirmations and masking
 - `q25ctl rcs provision --phone-number +14805551234` — safe first-boot RCS provisioning checklist with retry warnings
 - `q25ctl rcs verify` — best-effort host-side verification and manual retry guidance
+- `q25ctl google verify` — verify core Google stack packages
+- `q25ctl daily-driver apply` — guided daily-driver hardening checklist
+- `q25ctl android-auto verify` — best-effort Android Auto package check + manual in-car verify guidance
+- `q25ctl support-bundle [--out-dir ...]` — collect support snapshot for troubleshooting
 
 ## Not implemented yet
 
-Milestone 6+ commands are scaffolded but not wired:
-`google`, `daily-driver`, `android-auto`,
-`integrity`, `support-bundle`, `resume`.
+Milestone 7+ commands are scaffolded but not wired:
+`integrity`, `resume`.
 
-Google stack / Android Auto flows are not yet implemented.
+Integrity audit/report flow is not yet implemented.
 
 ## Supported hosts
 
