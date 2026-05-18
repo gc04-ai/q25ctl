@@ -26,6 +26,14 @@ apks/*.apk
 *serial*
 *android_id*
 
+# Reference device large artifacts (not committed)
+reference_devices/**/stock_firmware/
+reference_devices/**/kernel_source/
+reference_devices/**/extracted/
+
+# Analysis artifacts
+analysis/
+
 # Python
 __pycache__/
 *.pyc

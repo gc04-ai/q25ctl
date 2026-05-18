@@ -1,0 +1,38 @@
+# Moto G72 (vicky) Reference Source Manifest
+
+device:
+  manufacturer: Motorola
+  model: Moto G72
+  codename: vicky
+  soc: MediaTek Helio G99 (MT6789)
+  cpu: ARM64 / Cortex-A76 / Cortex-A55
+
+kernel_source:
+  repo: https://github.com/MotorolaMobilityLLC/kernel-mtk
+  tag: MMI-S3SV32.45-24-3
+  kernel_version: 5.10.110
+  android_branch: android12-5.10
+  download_date: 2026-05-18
+  size_bytes: 199000000 (approx, compressed tarball)
+  local_path: reference_devices/moto_g72_vicky/kernel_source/
+  notes: >
+    Full Motorola MTK kernel source. Tag is labeled as vicky/vickyf A12 kernel push.
+    This is the shared kernel-mtk repo covering multiple Motorola MTK devices.
+
+device_tree:
+  repo: https://github.com/Moto-Mediatek-Unified/device_motorola_vicky
+  branch: lineage-22.1
+  download_date: 2026-05-18
+  local_path: reference_devices/moto_g72_vicky/device_tree/
+  notes: >
+    Community Android device tree for LineageOS 22.1 (Android 15).
+    Shipping API level 31. Uses prebuilt kernel, not built from source in this tree.
+
+stock_firmware:
+  status: not_downloaded
+  notes: >
+    No Moto G72 stock firmware package available.
+    Kernel source + device tree are sufficient for prop/feature/kernel-config comparison.
+
+reports:
+  - reference_devices/moto_g72_vicky/reports/q25-vs-moto-g72-analysis.md
