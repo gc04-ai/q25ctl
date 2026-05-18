@@ -26,12 +26,7 @@ Cross-platform Python CLI for first-boot provisioning of the Zinwa Q25/Q20 resto
 - `q25ctl support-bundle [--out-dir ...]` — collect support snapshot for troubleshooting
 - `q25ctl integrity audit` — report-only, best-effort integrity/work-app readiness audit (no bypass claims)
 
-## Not implemented yet
-
-Remaining scaffolded command:
-`resume`.
-
-All milestone command groups M1–M7 are now implemented in report/safe-assist form.
+All milestone command groups M1–M7 are now implemented in report/safe-assist form, including `q25ctl resume`.
 
 ## Supported hosts
 

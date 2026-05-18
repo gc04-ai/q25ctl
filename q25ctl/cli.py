@@ -23,6 +23,7 @@ from q25ctl.m4 import cmd_imei_check, cmd_imei_remediate
 from q25ctl.m5 import cmd_rcs_provision, cmd_rcs_verify
 from q25ctl.m6 import cmd_google_verify, cmd_daily_driver_apply, cmd_android_auto_verify, cmd_support_bundle_collect
 from q25ctl.m7 import cmd_integrity_audit
+from q25ctl.resume import cmd_resume
 from q25ctl.types import (
     EXIT_SUCCESS,
     EXIT_OPERATIONAL_FAILURE,
@@ -256,11 +257,9 @@ def main(argv: Optional[list[str]] = None) -> int:
             print("Usage: q25ctl integrity audit")
             return EXIT_USAGE_ERROR
 
-        if args.command in (
-            "resume",
-        ):
-            placeholder_cmd(args.command)
-            return EXIT_SUCCESS
+        if args.command == "resume":
+            state = ProvisionState.load(args.state_path)
+            return cmd_resume(state)
 
         parser.print_help()
         jlog.log("usage_error", detail="unknown command")
