@@ -9,6 +9,15 @@ from q25ctl.doctor import run_doctor
 from q25ctl.baseline import capture_baseline
 from q25ctl.adb import wait_for_authorized_device
 from q25ctl.placeholders import placeholder_cmd
+from q25ctl.m2 import (
+    cmd_ota_prepare,
+    cmd_ota_verify,
+    cmd_factory_reset,
+    cmd_bootloader_unlock,
+    cmd_root_prepare,
+    cmd_root_flash,
+    cmd_root_verify,
+)
 from q25ctl.types import (
     EXIT_SUCCESS,
     EXIT_OPERATIONAL_FAILURE,
@@ -51,10 +60,27 @@ def main(argv: Optional[list[str]] = None) -> int:
     baseline_sub = baseline_parser.add_subparsers(dest="baseline_cmd")
     baseline_sub.add_parser("capture", help="Capture device baseline state")
 
-    sub.add_parser("ota", help="[Milestone 2] OTA update commands")
-    sub.add_parser("factory-reset", help="[Milestone 2] Factory reset device")
-    sub.add_parser("bootloader", help="[Milestone 2] Bootloader unlock commands")
-    sub.add_parser("root", help="[Milestone 2] Root commands")
+    ota_parser = sub.add_parser("ota", help="[Milestone 2] OTA update commands")
+    ota_sub = ota_parser.add_subparsers(dest="ota_cmd")
+    ota_sub.add_parser("prepare", help="Prepare for OTA (reboot recovery + manual checkpoint)")
+    ota_verify = ota_sub.add_parser("verify", help="Verify OTA build")
+    ota_verify.add_argument("--expected-build", help="Optional expected build id")
+
+    fr = sub.add_parser("factory-reset", help="[Milestone 2] Factory reset device")
+    fr.add_argument("--confirm", default="", help="Type ERASE to proceed")
+
+    bl = sub.add_parser("bootloader", help="[Milestone 2] Bootloader unlock commands")
+    bl_sub = bl.add_subparsers(dest="bootloader_cmd")
+    bl_unlock = bl_sub.add_parser("unlock", help="Unlock bootloader with manual checkpoint")
+    bl_unlock.add_argument("--confirm", default="", help="Type UNLOCK to proceed")
+
+    root = sub.add_parser("root", help="[Milestone 2] Root commands")
+    root_sub = root.add_subparsers(dest="root_cmd")
+    rprep = root_sub.add_parser("prepare", help="Record stock boot image for patching")
+    rprep.add_argument("--boot-image", help="Path to stock boot image")
+    rflash = root_sub.add_parser("flash", help="Flash patched boot image")
+    rflash.add_argument("--patched-boot-image", help="Path to patched boot image")
+    root_sub.add_parser("verify", help="Verify root using adb shell su -c id")
     sub.add_parser("keyboard", help="[Milestone 3] Keyboard firmware update")
     sub.add_parser("imei", help="[Milestone 4] IMEI commands")
     sub.add_parser("rcs", help="[Milestone 5] RCS provisioning")
@@ -97,9 +123,39 @@ def main(argv: Optional[list[str]] = None) -> int:
             jlog.log("usage_error", detail="baseline without subcommand")
             return EXIT_USAGE_ERROR
 
+        if args.command == "ota":
+            state = ProvisionState.load(args.state_path)
+            if args.ota_cmd == "prepare":
+                return cmd_ota_prepare(runner, state)
+            if args.ota_cmd == "verify":
+                return cmd_ota_verify(runner, state, expected_build=args.expected_build)
+            print("Usage: q25ctl ota {prepare|verify}")
+            return EXIT_USAGE_ERROR
+
+        if args.command == "factory-reset":
+            state = ProvisionState.load(args.state_path)
+            return cmd_factory_reset(runner, state, confirm=args.confirm)
+
+        if args.command == "bootloader":
+            state = ProvisionState.load(args.state_path)
+            if args.bootloader_cmd == "unlock":
+                return cmd_bootloader_unlock(runner, state, confirm=args.confirm)
+            print("Usage: q25ctl bootloader unlock --confirm UNLOCK")
+            return EXIT_USAGE_ERROR
+
+        if args.command == "root":
+            state = ProvisionState.load(args.state_path)
+            if args.root_cmd == "prepare":
+                return cmd_root_prepare(runner, state, boot_image=args.boot_image)
+            if args.root_cmd == "flash":
+                return cmd_root_flash(runner, state, patched_boot_image=args.patched_boot_image)
+            if args.root_cmd == "verify":
+                return cmd_root_verify(runner, state)
+            print("Usage: q25ctl root {prepare|flash|verify}")
+            return EXIT_USAGE_ERROR
+
         if args.command in (
-            "ota", "factory-reset", "bootloader", "root", "keyboard",
-            "imei", "rcs", "google", "daily-driver", "android-auto",
+            "keyboard", "imei", "rcs", "google", "daily-driver", "android-auto",
             "integrity", "support-bundle", "resume",
         ):
             placeholder_cmd(args.command)

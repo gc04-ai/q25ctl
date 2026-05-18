@@ -4,23 +4,25 @@ Cross-platform Python CLI for first-boot provisioning of the Zinwa Q25/Q20 resto
 
 ## Current milestone
 
-**Milestone 1 — scaffold and safe host tooling** (implemented)
+**Milestone 2 — OTA / reset / unlock / root core flow** (implemented)
 
 ## State
 
 - `q25ctl doctor` — host/device health checks
 - `q25ctl wait-for-adb` — poll for authorized ADB connection
 - `q25ctl baseline capture` — best-effort device baseline dump
+- `q25ctl ota prepare|verify` — OTA prep + verification with manual checkpoint
+- `q25ctl factory-reset --confirm ERASE` — explicit reset gate
+- `q25ctl bootloader unlock --confirm UNLOCK` — unlock flow with manual physical confirmation
+- `q25ctl root prepare|flash|verify` — root workflow, including `adb shell su -c id` verify
 
 ## Not implemented yet
 
-Milestone 2+ commands are scaffolded but not wired:
-`ota`, `factory-reset`, `bootloader`, `root`, `keyboard`, `imei`,
-`rcs`, `google`, `daily-driver`, `android-auto`, `integrity`,
-`support-bundle`, `resume`.
+Milestone 3+ commands are scaffolded but not wired:
+`keyboard`, `imei`, `rcs`, `google`, `daily-driver`, `android-auto`,
+`integrity`, `support-bundle`, `resume`.
 
-IMEI writing, RCS provisioning, root flashing, and destructive
-flows are **not implemented in Milestone 1**.
+IMEI writing, RCS provisioning, and Milestone 3+ flows are not yet implemented.
 
 ## Supported hosts
 
