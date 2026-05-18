@@ -25,6 +25,7 @@ Cross-platform Python CLI for first-boot provisioning of the Zinwa Q25/Q20 resto
 - `q25ctl android-auto verify` — best-effort Android Auto package check + manual in-car verify guidance
 - `q25ctl support-bundle [--out-dir ...]` — collect support snapshot for troubleshooting
 - `q25ctl integrity audit` — report-only, best-effort integrity/work-app readiness audit (no bypass claims)
+- `q25ctl guided [--select N]` — prints a numbered “enter 1 to do X” style workflow menu and suggests exact next command
 
 All milestone command groups M1–M7 are now implemented in report/safe-assist form, including `q25ctl resume`.
 
@@ -120,6 +121,7 @@ q25ctl resume
 ```
 
 Tip: use `q25ctl resume` at any point to print the next suggested step.
+Tip: use `q25ctl guided` for a numbered menu flow, then run `q25ctl guided --select <N>`.
 
 ## Command reference
 
