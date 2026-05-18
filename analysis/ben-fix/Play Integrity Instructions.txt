@@ -1,0 +1,56 @@
+2247012926 - Updated KSU+spoofed
+spacecase@zinwaDiscord
+CashApp: $Ben9412345
+Donations make you cooler, but you can also not and that's fine too.
+
+Notes:
+Bens play integrity fix works. The instructions are in the .txt file.
+Set this keybox as custom, this is the latest yurikey keybox.
+
+UPDATE(S):
+Removed KSU from the package.  If you're not already rooted, follow the instructions here.  The OTA method of rooting is the only method I encourage at this point. https://docmost.amxd.de/s/ZinwaDocs/p/beta-ota-based-rooting-for-q25-devices-Uy31lrXLuS
+
+
+PASS BASIC & DEVICE INTEGRITY (and sometimes STRONG): (good enough for RCS & Wallet)
+1. Install ZygiskNext
+2. Install Play Integrity Fork
+3. Install Tricky Store
+4. Install Tricky Store Addon 
+5. Go to the superuser tab and set Google Play Services to unmount disable 
+6. Install key attestation app and native detector 
+7. Click the action button for PIF
+8. Open Tricky Store
+9. From the menu, select all
+10. From the menu, select deselect unnecessary
+11. Click save
+12. From the menu, select valid keystore
+13. From the menu, select set security patch
+14. Click get date
+15. Click save on the security patch window 
+16. Any time you install a new app (or update an app) that relies on play validity, you'll need to make sure it's checked in tricky store (or just select all, deselect unnecessary and save again) 
+17. Set native detector as unmount, same as play services 
+18. Reboot 
+19. Open key attestation app and make sure everything is valid 
+20. Uninstall Kernel SU app
+21. Wait a minute or two, then open native detector and make sure it says normal enviornment 
+22. Open the play store settings and make sure it's set to not auto update apps 
+23. Go to the about portion of play store settings and make sure it says device is certified, if not, click fix. 
+24. Tap the play store version 5 times or until debut settings are enabled 
+25. Go to the general settings for play store, then open debug and verify play integrity
+
+You should now have basic and device as valid. Strong is not needed 99% of the time. 
+
+LATE BREAKING UPDATE:
+Friend of the keeb (@mybabysexy) turned me on (😈) to PlayCurl...
+Install the PlaycurlNEXT module last after completing all the above and verifying that you pass integrity. It will automatically run the PIF script in the background periodically to help ensure that you maintain a valid device fingerprint without needing to do it manually. I just ran it (and updated the PIF module that I am also including in this package update) and now have BASIC, DECICE, and STRONG 🔥
+
+NOTE: KSU Manager will tell you there is an update for playCURL, but you should ignore it. When I modified it to work, I didn't change the major release version, so KSU will actually downgrade you to the old, unworking version. I may be able to fix this in the next update. 
+
+Bonus: use COPG to set google play vending, services, framework, and wallet as a Pixel XL device with tweaks disabled. This will stop the play store from telling you apps aren't compatable with your device. 
+1. From the Games tab, click add game
+2. Click the button next to the field for Package
+3. Find Play Store
+4. Set device to Pixel XL
+5. Flip the switch for no tweaks to ON
+6. Repeat for Play Services, Services Framework, and Wallet 
+7. Reboot (and uninstall the KSU manager app to avoid root detection) 
