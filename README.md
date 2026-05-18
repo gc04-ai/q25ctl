@@ -216,3 +216,13 @@ pytest
 ## License
 
 Community project. See source files for details.
+
+
+### Pull firmware/OTA artifacts
+
+```bash
+python3 -m pip install --user gdown
+q25ctl artifacts fetch --out-dir ./firmware --include-nogms
+```
+
+If Google Drive rate-limits or blocks unauthenticated pulls, retry with a logged-in `gdown` setup or download manually from `docs/01-reference-links.md`.

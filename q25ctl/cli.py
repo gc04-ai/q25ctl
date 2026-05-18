@@ -21,6 +21,7 @@ from q25ctl.daily_driver import cmd_daily_driver_apply
 from q25ctl.android_auto import cmd_android_auto_verify
 from q25ctl.support_bundle import cmd_support_bundle_collect
 from q25ctl.integrity import cmd_integrity_audit
+from q25ctl.artifacts import cmd_artifacts_fetch
 from q25ctl.resume import cmd_resume
 from q25ctl.guided import cmd_guided
 from q25ctl.types import (
@@ -122,6 +123,11 @@ def main(argv: Optional[list[str]] = None) -> int:
     aa = sub.add_parser("android-auto", help="[Milestone 6] Android Auto verification")
     aa_sub = aa.add_subparsers(dest="aa_cmd")
     aa_sub.add_parser("verify", help="Best-effort Android Auto verify")
+    art = sub.add_parser("artifacts", help="Download firmware/OTA artifact folders")
+    art_sub = art.add_subparsers(dest="artifacts_cmd")
+    fetch = art_sub.add_parser("fetch", help="Fetch public firmware/OTA folders from Google Drive")
+    fetch.add_argument("--out-dir", help="Directory to store downloaded files (default: ./firmware)")
+    fetch.add_argument("--include-nogms", action="store_true", help="Also fetch optional no-GMS bundle folder")
     integrity = sub.add_parser("integrity", help="[Milestone 7] Play Integrity audit")
     integrity_sub = integrity.add_subparsers(dest="integrity_cmd")
     integrity_sub.add_parser("audit", help="Report-only integrity/work-app audit")
@@ -250,6 +256,12 @@ def main(argv: Optional[list[str]] = None) -> int:
         if args.command == "support-bundle":
             state = ProvisionState.load(args.state_path)
             return cmd_support_bundle_collect(state, out_dir=args.out_dir)
+
+        if args.command == "artifacts":
+            if args.artifacts_cmd == "fetch":
+                return cmd_artifacts_fetch(out_dir=args.out_dir, include_nogms=args.include_nogms)
+            print("Usage: q25ctl artifacts fetch [--out-dir DIR] [--include-nogms]")
+            return EXIT_USAGE_ERROR
 
         if args.command == "integrity":
             state = ProvisionState.load(args.state_path)
