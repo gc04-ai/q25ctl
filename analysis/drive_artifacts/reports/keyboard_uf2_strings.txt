@@ -1,0 +1,42 @@
+[F,x-x^B
+FiFcD[xR
+Q`#adKZh
+Q`caVKZh
+FsB^A/#vB
+`BDA/ dB
+Sp[F+ptsJFCF8}
+Sp[F;ptsRFKF(}
+SpCF;pls0}
+!YpQpkh:
+FHFHpXpAF(
+FHFHpXpAF 
+aKF#bCFO+
+aBaA<\IB
+@"!K"L"N
+4nunwo6o
+4nunwo6o
+zo8ogFpG
+4%O|f%L<f
+4FO|fFL<f
+F<ofC6w
+9cT#J#Ic`
+FADA`?"?3
+Solder Party
+Q25 Keyboard
+Keyboard Interface
+Mouse Interface
+HID Interface
+CDC Interface
+No spinlocks are available
+ware alarm %d already claimed
+double reset -> BOOTSEL
+*** PANIC ***
+Hard assert
+boot2_generic_03h
+bbq20kbd_breakout
+I2C Puppet
+Aug 28 2025
+Unhandled IRQ 0x%x
+ep %d %s was already available
+Can't continue xfer on inactive 
+ep %d %s

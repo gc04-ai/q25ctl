@@ -1,0 +1,46 @@
+pages=5
+
+=== PAGE 1 ===
+⌨
+Update Keyboard Firmware
+Precondition
+You know what you are doing
+You have a good USBC cable
+Disclaimer
+We are not responsible for anything that may happen to your phone
+You do it at your own risk and take the responsibility upon yourself and you 
+are not to blame us or anyone and its respected developers
+Letʼs start
+ Download the latest firmware provided from zinwa. Contact the mods for 
+help.
+ Open the dialer and type *#*#1122#*#*. A secret menu will show up.
+ Press Turn off button
+Updat e K e y bo ar d Fir mwar e
+1
+
+=== PAGE 2 ===
+ Plug the phone into the computer using a USBC cable. Itʼs recommended 
+to use a USBA to USBC cable.
+ While holding down the Hang Up button, tap Firmware upgrade.
+Updat e K e y bo ar d Fir mwar e
+2
+
+=== PAGE 3 ===
+A new drive will appear on your computer.
+Updat e K e y bo ar d Fir mwar e
+3
+
+=== PAGE 4 ===
+ Drag or copy the firmware to the drive. After that, the drive will be 
+disconnected automatically.
+🔨If you are a tinkerer, you can use the Q25ʼs keyboard and 
+trackpad to control your computer after coping the file, like a USB 
+keyboard
+ Press Exit and reboot your phone.
+Updat e K e y bo ar d Fir mwar e
+4
+
+=== PAGE 5 ===
+ MAKE SURE TO REBOOT!!!
+Updat e K e y bo ar d Fir mwar e
+5

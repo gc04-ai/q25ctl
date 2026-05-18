@@ -1,0 +1,13 @@
+Archive:  OTA-permissions-0326-Q25-GMS.zip
+signed by SignApk
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      655  01-01-2009 00:00   META-INF/com/android/metadata
+     1234  01-01-2009 00:00   META-INF/com/android/metadata.pb
+     1006  01-01-2009 00:00   apex_info.pb
+      879  01-01-2009 00:00   care_map.pb
+2280995943  01-01-2009 00:00   payload.bin
+      156  01-01-2009 00:00   payload_properties.txt
+     1440  01-01-2009 00:00   META-INF/com/android/otacert
+---------                     -------
+2281001313                     7 files

@@ -1,0 +1,5 @@
+total 10175016
+-rw-r--r--@ 1 chris  staff   2.7G May 10 09:28 OS-permissions-0326-Q25-GMS.zip
+-rw-r--r--@ 1 chris  staff   2.1G May 10 09:45 OTA-permissions-0326-Q25-GMS.zip
+-rw-r--r--@ 1 chris  staff    59K Jan 20 07:52 Q25_KB_FW-v1.2_Release.uf2
+-rw-r--r--@ 1 chris  staff   1.6M Jan 20 07:52 Update_Keyboard_Firmware.pdf

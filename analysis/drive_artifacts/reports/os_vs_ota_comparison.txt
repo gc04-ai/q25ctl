@@ -1,0 +1,305 @@
+# OS vs OTA Artifact Comparison — Q25 Firmware Analysis
+# Generated from local unzip inspection of 4 artifact dirs
+
+================================================================================
+1. PACKAGE STRUCTURE COMPARISON
+================================================================================
+
+## OS (Full Flash) packages — OS-permissions-0326-Q25-GMS / SP1A.210812.016RELEASE-KEYS
+
+Both OS packages are nearly identical. Each contains a SP1A.210812.016RELEASE-KEYS/
+subdirectory structure:
+
+  File count: 45 / 46 files
+  Total size: 5.7G / 5.5G
+
+  Contents:
+  - Partition images (*.img): boot.img, boot-debug.img, vendor_boot.img,
+    vendor_boot-debug.img, super.img, userdata.img, dtbo.img, vbmeta.img,
+    vbmeta_system.img, vbmeta_vendor.img, tee.img, lk.img, gz.img, scp.img,
+    sspm.img, spmfw.img, mcupm.img, dpm.img, md1img.img, pi_img.img
+  - Scatter files: MT6789_Android_scatter.xml, MT6789_Android_scatter.txt
+  - Download agent: download_agent/DA_BR.bin (SP Flash Tool loader)
+  - Build configs (2 variants):
+    * q20_v12_factory/  — build.prop, product.prop, vendor.prop, recovery.prop,
+                           ProjectConfig.mk, HodafoneConfig.mk, HardwareConfig.txt,
+                           custom_MemoryDevice.h
+    * mssi_64_cn_armv82/ — build.prop, product.prop, vendor.prop, odm.prop,
+                           recovery.prop, SystemConfig.mk
+  - Database: MDDB.* (modem database), APDB_MT6789___W2409 (AP database)
+  - Preloader: preloader_q20_v12_factory.bin
+  - Boot logo: logo.bin
+
+## OTA packages — OTA-permissions-0326-Q25-GMS / OTA-new-camera-0120-Q25-GMS
+
+Standard A/B OTA package structure:
+
+  File count: 7 / 10 files (extra: .DS_Store files)
+  Total size: 2.1G / 1.9G
+
+  Contents:
+  - payload.bin               (~2.0-2.2 GB A/B OTA payload)
+  - META-INF/com/android/
+    * metadata                 (text format OTA properties)
+    * metadata.pb              (protobuf format)
+    * otacert                  (X.509 OTA signing certificate)
+    * payload_metadata.bin     (payload partition metadata)
+  - payload_properties.txt     (hashes for payload integrity)
+  - care_map.pb               (care map for update engine)
+  - apex_info.pb              (APEX package info)
+
+================================================================================
+2. BUILD PROPERTIES COMPARISON
+================================================================================
+
+## Shared Identity (all builds — 0326 & 0120, both variants)
+
+  ro.product.system.brand=Xelex
+  ro.product.system.device=Q25
+  ro.product.system.manufacturer=Xelex
+  ro.product.system.model=Q25
+  ro.product.system.name=Q25
+
+  ro.system.build.fingerprint=Xelex/Xelex10_Ultra/Xelex10_Ultra:14/20240427/UP1v:user/release-keys
+  ro.product.build.fingerprint=Xelex/Xelex10_Ultra/Xelex10_Ultra:14/20240427/UP1v:user/release-keys
+
+  ro.build.user=zinwa
+  ro.build.host=ubuntu-server
+  ro.build.tags=release-keys
+
+## Dual Android Version Variant (present in BOTH releases)
+
+  Variant A — q20_v12_factory (factory/device side):
+    ro.build.id=SP1A.210812.016
+    ro.build.version.release=12 (Android 12, SDK 31)
+    ro.build.flavor=vext_q20_v12_factory-user
+    ro.product.board=q20_v12_factory
+    ro.product.ab_ota_partitions=boot,system,vendor,product
+    ro.product.first_api_level=31
+
+  Variant B — mssi_64_cn_armv82 (system image side):
+    ro.build.id=UP1A.231005.007
+    ro.build.version.release=14 (Android 14, SDK 34)
+    ro.build.flavor=sys_mssi_64_cn_armv82-user
+    ro.build.product=mssi_64_cn_armv82
+    ro.product.ab_ota_partitions=boot,product,system,system_ext,vendor
+    ro.product.first_api_level=34
+    ro.com.google.clientidbase=android-hyst
+
+  CRITICAL: The system image claims Android 14 but the vendor/factory side
+  claims Android 12. This dual-SDK split is suspicious and likely indicates
+  mismatched/cross-ported builds rather than a legitimate Android 14 upgrade.
+
+## Attestation Properties (all builds):
+
+  ro.product.model_for_attestation=    (EMPTY)
+  ro.product.brand_for_attestation=    (EMPTY)
+  ro.product.name_for_attestation=     (EMPTY)
+
+  All Google Play Integrity attestation properties are empty strings,
+  meaning the device cannot pass Play Integrity checks as-is.
+
+================================================================================
+3. BUILD DATES COMPARISON
+================================================================================
+
+  Release          | Variant            | Build Date              | Incremental
+  -----------------|--------------------|-------------------------|------------
+  0326 (GMS) OS    | q20_v12_factory    | Thu Mar 26 17:02 2026   | 2026124
+  0326 (GMS) OS    | mssi_64_cn_armv82  | Thu Mar 26 16:15 2026   | 2026124
+  0326 (GMS) OTA   | post-build         | n/a (metadata)          | 2026124
+  0120 (GMS) OS    | q20_v12_factory    | Tue Jan 20 21:01 2026   | 2026032
+  0120 (GMS) OS    | mssi_64_cn_armv82  | Tue Jan 20 20:14 2026   | 2026032
+  0120 (GMS) OTA   | post-build         | n/a (metadata)          | 2026032
+
+  Pattern: mssi builds are compiled ~47 min before factory builds in same release.
+  The 0326 release is ~66 days newer than the 0120 release.
+
+================================================================================
+4. OTA METADATA & SIGNING
+================================================================================
+
+## Both OTAs share identical signing:
+
+  Certificate Subject: C=CN, ST=GuangDong, L=ShenZhen, O=hodafone,
+                        OU=hodafone, CN=hodafone
+  Certificate Issuer:  Same (self-signed)
+  Valid: 2021-09-23 to 2049-02-08
+  SHA-256 Fingerprint (thumbprint):
+    DC 36 B2 60 E7 C4 8D 6E 0B 27 69 08 73 1F 48 C7 CE 1A 13 07
+
+## OTA properties:
+
+  0326: post-build=Xelex/Q25/Q25:14/UP1A.231005.007/2026124:user/release-keys
+        pre-device=Q25, ota-type=AB, post-sdk-level=34
+        post-security-patch-level=2024-03-05
+
+  0120: post-build=Xelex/Q25/Q25:14/UP1A.231005.007/2026032:user/release-keys
+        pre-device=Q25, ota-type=AB, post-sdk-level=34
+        post-security-patch-level=2024-03-05
+
+## OTA partition targets (both identical):
+
+  boot, odm_dlkm, product, system, system_ext, vendor, vendor_dlkm
+
+  All 7 partitions carry fingerprint:
+    Xelex/Xelex10_Ultra/Xelex10_Ultra:14/20240427/UP1v:user/release-keys
+
+## OTA payload sizes:
+
+  0326: 2,280,995,943 bytes (~2.12 GB), metadata hash WnNOhiT...
+  0120: 2,075,460,194 bytes (~1.93 GB), metadata hash eaI6xUu...
+
+  0120 OTA is ~205 MB smaller than 0326 — consistent with "new camera" label
+  (possibly camera-related partitions reduced/dropped).
+
+================================================================================
+5. PLATFORM & HARDWARE
+================================================================================
+
+  Platform: MT6789 (MediaTek Helio G99 class)
+  Project: q20_v12_factory (from scatter file)
+  Architecture: arm64-v8a
+  Security patch: 2024-03-05 (stale — 2+ years behind)
+  Updates: A/B seamless (ro.build.ab_update=true)
+  VNDK version: 31 (factory) / 34 (mssi)
+
+================================================================================
+6. KEYBOARD FIRMWARE (UF2 + PDF)
+================================================================================
+
+  File: Q25_KB_FW-v1.2_Release.uf2 (60,416 bytes)
+  Sha256: 68c9339b2e6b9159f6ca4ab1559eea801afd4b983ac51bf2fbf5a2446c9f1262
+
+  Build info: Aug 28 2025, hardware target bbq20kbd_breakout
+  Framework: Solder Party RP2040 keyboard firmware
+  Interfaces: Keyboard, Mouse, HID, CDC (serial)
+  Features: I2C Puppet mode, double-reset BOOTSEL, boot2_generic_03h
+  MCU: RP2040-based (consistent with UF2 format)
+
+  PDF instructions:
+  - Dial *#*#1122#*#* to access secret firmware update menu
+  - Press Turn Off button to switch keyboard to bootloader mode
+  - Hold Hang Up + tap Firmware Upgrade to expose USB mass storage
+  - Copy UF2 file to the exposed drive
+  - Reboot after update completes
+
+================================================================================
+7. OS vs OS DIFF (0326 vs 0120)
+================================================================================
+
+  The two OS packages (OS-permissions-0326-Q25-GMS and SP1A.210812.016RELEASE-KEYS
+  placed by user as a standalone artifact) are structurally identical:
+
+  Same partition layout (MT6789 scatter)
+  Same .img files except:
+    - 0326 has userdata.img (userdata partition image)
+    - SP1A.210812.016RELEASE-KEYS (0120) has .DS_Store
+  Same build config files
+  Same download agent (DA_BR.bin)
+  Same database files
+
+  Differences are purely build date/version:
+    Incremental: 2026124 (0326) vs 2026032 (0120)
+    Display ID: Q25_26.03.2026 vs Q25_20.01.2026 (mssi variant)
+
+================================================================================
+8. RED FLAGS & SECURITY CONCERNS
+================================================================================
+
+  1. TABLET FINGERPRINT — All builds claim to be "Xelex10_Ultra" tablet
+     but pre-device is "Q25" phone. Identity mismatch.
+
+  2. DUAL ANDROID VERSION — System image (mssi) claims Android 14/SDK 34
+     while factory/vendor claims Android 12/SDK 31. Suspicious mismatch.
+
+  3. SELF-SIGNED OTA CERT — OTA cert is self-signed by "hodafone"
+     (hodafone@foxmail.com), not a platform/OEM cert chain.
+
+  4. EMPTY ATTESTATION — Play Integrity attestation properties are all empty.
+     Device will fail Play Integrity API checks.
+
+  5. STALE SECURITY PATCH — 2024-03-05, two years behind. No ASB updates.
+
+  6. OPAQUE BUILD ORIGIN — Built by user "zinwa" on "ubuntu-server".
+     No CI/CD chain, no reproducible build info.
+
+  7. MEDIATEK MDDB LEAKAGE — Modem database (MDDB.*) and AP DB files
+     included in OS ZIP, potentially exposing IMEI/calibration data.
+
+  8. DUAL FINGERPRINT GROUP — Partition build.props carry
+     "Xelex/Xelex10_Ultra/Xelex10_Ultra:14/..." while OTA metadata
+     carries "Xelex/Q25/Q25:14/...". Both are tablet-derived but
+     differ, meaning TWO identity locations need correction.
+
+  9. TABLET FEATURE FLAGS — ro.build.characteristics=default (not phone).
+     Combined with the Xelex10_Ultra tablet fingerprint, this causes
+     Google Play Services to classify the Q25 as a tablet, breaking:
+     - Google Messages (tablet layout, no phone RCS)
+     - RCS provisioning (tablets don't get carrier RCS)
+     - Play Store app compatibility filtering
+     - Android Auto behavior
+
+================================================================================
+9. PHONE IDENTITY SPOOFING STRATEGY (Moto G72)
+================================================================================
+
+  See also: analysis/q25-moto-g72-identity-spoofing.md
+
+  The Q25 stock firmware's Xelex10_Ultra tablet fingerprint is the root
+  cause of Google Messages/RCS/Play Store classification issues. The
+  recommended fix is a systemless KernelSU phone-identity module with
+  three escalation profiles:
+
+  Profile 1 — minimal_phone:
+    ro.build.characteristics=phone
+    Remove android.hardware.type.tablet feature
+    Add telephony/gsm/data/messaging/calling features
+    Preserves Q25 identity (no manufacturer spoof)
+    Test first — may be sufficient if only classification is broken
+
+  Profile 2 — moto_g72 (preferred spoof target):
+    Codename: vicky
+    Device tree: https://github.com/Moto-Mediatek-Unified/device_motorola_vicky
+    Kernel (A12): https://github.com/MotorolaMobilityLLC/kernel-mtk/releases/tag/MMI-S3SV32.45-24-3
+    Kernel (A13): https://github.com/MotorolaMobilityLLC/kernel-mtk/releases/tag/MMI-T2SVS33.68-21-8-2
+    ro.product.manufacturer=motorola
+    ro.product.brand=motorola
+    ro.product.model=moto g72
+    Attestation props: ALL must be populated from Moto G72 device tree
+      (ro.product.model_for_attestation, ro.product.brand_for_attestation,
+       ro.product.name_for_attestation — not left empty as in stock Q25)
+    Rationale: Moto G72 uses same MT6789/Helio G99 SoC family
+    More hardware-plausible than Pixel 7 for Google server checks
+    Optional --full-fingerprint flag for complete identity override
+
+  Profile 3 — pixel7_panther_fallback (last resort):
+    ro.product.manufacturer=Google
+    ro.product.brand=google
+    ro.product.model=Pixel 7
+    ro.product.name=panther
+    ro.product.device=panther
+    Less plausible since Pixel 7 uses Google Tensor, not Helio G99
+    Use only if moto_g72 fails and Pixel is known to work
+
+  ADDITIONAL REQUIREMENTS FOR ANY PROFILE:
+  - Populate ro.product.model_for_attestation, ro.product.brand_for_attestation,
+    ro.product.name_for_attestation (all empty in stock firmware)
+  - Handle the dual Android version mismatch (SDK 31 vendor vs SDK 34 system)
+  - Fix OTA metadata fingerprint (META-INF/com/android/metadata) separately
+    from partition build.prop fingerprint
+  - Reset Google registration state after identity change:
+    * settings delete secure android_id
+    * pm clear com.google.android.gms
+    * pm clear com.google.android.gsf
+    * pm clear com.google.android.apps.messaging
+    * pm clear com.android.vending (Play Store)
+    * Then reboot, add Google account fresh
+
+  Implementation: q25ctl identity commands
+    q25ctl identity audit           — audit current device identity
+    q25ctl identity apply --profile <name>  — apply profile as KernelSU module
+    q25ctl google reset-registration  — clear stale Google state
+    q25ctl rcs verify               — verify RCS provisioning
+
+================================================================================
