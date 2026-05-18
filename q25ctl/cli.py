@@ -22,6 +22,7 @@ from q25ctl.m3 import cmd_keyboard_firmware
 from q25ctl.m4 import cmd_imei_check, cmd_imei_remediate
 from q25ctl.m5 import cmd_rcs_provision, cmd_rcs_verify
 from q25ctl.m6 import cmd_google_verify, cmd_daily_driver_apply, cmd_android_auto_verify, cmd_support_bundle_collect
+from q25ctl.m7 import cmd_integrity_audit
 from q25ctl.types import (
     EXIT_SUCCESS,
     EXIT_OPERATIONAL_FAILURE,
@@ -121,7 +122,9 @@ def main(argv: Optional[list[str]] = None) -> int:
     aa = sub.add_parser("android-auto", help="[Milestone 6] Android Auto verification")
     aa_sub = aa.add_subparsers(dest="aa_cmd")
     aa_sub.add_parser("verify", help="Best-effort Android Auto verify")
-    sub.add_parser("integrity", help="[Milestone 7] Play Integrity audit")
+    integrity = sub.add_parser("integrity", help="[Milestone 7] Play Integrity audit")
+    integrity_sub = integrity.add_subparsers(dest="integrity_cmd")
+    integrity_sub.add_parser("audit", help="Report-only integrity/work-app audit")
     sb = sub.add_parser("support-bundle", help="Collect support bundle")
     sb.add_argument("--out-dir", help="Optional output directory for support bundle")
     sub.add_parser("resume", help="Show next action from saved state")
@@ -246,8 +249,15 @@ def main(argv: Optional[list[str]] = None) -> int:
             state = ProvisionState.load(args.state_path)
             return cmd_support_bundle_collect(state, out_dir=args.out_dir)
 
+        if args.command == "integrity":
+            state = ProvisionState.load(args.state_path)
+            if args.integrity_cmd == "audit":
+                return cmd_integrity_audit(runner, state)
+            print("Usage: q25ctl integrity audit")
+            return EXIT_USAGE_ERROR
+
         if args.command in (
-            "integrity", "resume",
+            "resume",
         ):
             placeholder_cmd(args.command)
             return EXIT_SUCCESS

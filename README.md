@@ -4,7 +4,7 @@ Cross-platform Python CLI for first-boot provisioning of the Zinwa Q25/Q20 resto
 
 ## Current milestone
 
-**Milestone 6 — Google / daily-driver / Android Auto / support bundle** (implemented)
+**Milestone 7 — Integrity audit (report-only)** (implemented)
 
 ## State
 
@@ -24,13 +24,14 @@ Cross-platform Python CLI for first-boot provisioning of the Zinwa Q25/Q20 resto
 - `q25ctl daily-driver apply` — guided daily-driver hardening checklist
 - `q25ctl android-auto verify` — best-effort Android Auto package check + manual in-car verify guidance
 - `q25ctl support-bundle [--out-dir ...]` — collect support snapshot for troubleshooting
+- `q25ctl integrity audit` — report-only, best-effort integrity/work-app readiness audit (no bypass claims)
 
 ## Not implemented yet
 
-Milestone 7+ commands are scaffolded but not wired:
-`integrity`, `resume`.
+Remaining scaffolded command:
+`resume`.
 
-Integrity audit/report flow is not yet implemented.
+All milestone command groups M1–M7 are now implemented in report/safe-assist form.
 
 ## Supported hosts
 
