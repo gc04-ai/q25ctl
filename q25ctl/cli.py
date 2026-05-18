@@ -395,6 +395,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         jlog.log("operational_failure", command=args.command)
         return EXIT_OPERATIONAL_FAILURE
     except Exception:
+        print("\n  [FAIL] Unexpected error — see log for details.")
         log.exception("Unexpected error")
         jlog.log("internal_error", command=args.command)
         return EXIT_INTERNAL_ERROR

@@ -73,7 +73,17 @@ class ProvisionState:
     def load(cls, path: Path = DEFAULT_STATE_FILE) -> "ProvisionState":
         if path.exists():
             raw = path.read_text(encoding="utf-8")
-            data = json.loads(raw)
+            try:
+                data = json.loads(raw)
+            except json.JSONDecodeError as e:
+                print(f"\n  [WARN] Corrupt state file at {path}")
+                print(f"         {e}")
+                backup = path.with_suffix(".json.corrupt")
+                path.rename(backup)
+                print(f"         Backed up to {backup}, starting fresh.\n")
+                instance = cls(path, copy.deepcopy(DEFAULT_SCHEMA))
+                instance.save()
+                return instance
             merged = _merge_defaults(data)
             instance = cls(path, merged)
             instance.save()
