@@ -1,18 +1,41 @@
 [project]
-name = "q25-provisioner"
+name = "q25ctl"
 version = "0.1.0"
 description = "Cross-platform first-boot provisioning toolkit for Zinwa Q25/Q20"
 requires-python = ">=3.9"
 authors = [
     {name = "Q25 community"},
 ]
+license = {text = "MIT"}
+readme = "README.md"
+
+keywords = ["q25", "zinwa", "provisioning", "android", "cli"]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/gc04-ai/q25ctl"
+Repository = "https://github.com/gc04-ai/q25ctl"
+Documentation = "https://github.com/gc04-ai/q25ctl#readme"
 
 [project.scripts]
 q25ctl = "q25ctl.cli:main"
 
 [build-system]
 requires = ["setuptools>=64.0"]
-build-backend = "setuptools.backends._legacy:_Backend"
+build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["q25ctl*"]
